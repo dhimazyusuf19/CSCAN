@@ -1,0 +1,64 @@
+<!--
+  CSCAN — Wazuh Correlation Rules (MANUAL, TERPISAH DARI cscan_rules.xml)
+  ======================================================================
+  File ini TIDAK dibangkitkan oleh generate_cscan_rules.py dan TIDAK akan
+  tertimpa saat script itu dijalankan ulang — sengaja dipisah karena
+  cscan_rules.xml eksplisit menandai dirinya "JANGAN EDIT MANUAL".
+
+  TUJUAN: mengimplementasikan Skenario V.3.6 (korelasi lintas-lapis),
+  yang menurut III.3.5 dibatasi HANYA pada pencocokan sidik jari SPKI
+  SHA-256 (field FPR) antara modul EP dan TR-PY. Korelasi kode-ke-runtime
+  (SC<->EP/TR) SECARA SENGAJA di luar cakupan (lihat III.3.5, Korelasi_
+  A_dan_B.docx) — karena SC menganalisis kode statis, tidak ada sidik
+  jari runtime yang bisa dicocokkan. Jangan perluas rule ini ke SC tanpa
+  merevisi metodologi di BAB III terlebih dahulu.
+
+  PENJAGA KRITIS — NODATA HARUS DIKECUALIKAN DARI KORELASI:
+  Field cscan_fpr bernilai literal "NODATA" ketika sertifikat/kunci
+  tidak dapat diambil sidik jarinya (lihat spki_fingerprint() di
+  ep_scanner.py / tr_scanner_active.py). Jika rule <same_field> di bawah
+  dibiarkan mencocokkan nilai "NODATA" apa adanya, SEMUA event ber-FPR
+  NODATA dari EP dan TR (yang sama sekali tidak berhubungan) akan
+  dianggap "berkorelasi" — korelasi palsu massal. Karena itu setiap
+  rule korelasi WAJIB punya prasyarat <field name="cscan_fpr" negate=
+  "yes">^NODATA$</field> pada KEDUA sisi (current event dan matched
+  sebelumnya harus sama-sama bukan NODATA). Wazuh tidak mengevaluasi
+  ulang field pada alert yang sudah tersimpan, sehingga penjagaan ini
+  diterapkan di titik masuk setiap rule (current event), bukan hanya
+  satu sisi — karena if_matched_sid mewariskan hasil evaluasi field
+  dari alert sebelumnya yang SUDAH melewati penjagaan yang sama saat
+  ia sendiri dievaluasi sbg current event pada rule pasangannya.
+
+  ARAH KORELASI (dua rule simetris, bukan satu arah):
+    100200: event TR baru datang, cocok dgn alert EP yg sudah ada -> FPR sama
+    100201: event EP baru datang, cocok dgn alert TR yg sudah ada -> FPR sama
+  Dua arah diperlukan karena urutan kemunculan EP vs TR di lapangan
+  tidak deterministik (bisa EP scan duluan, bisa TR duluan).
+
+  TIMEFRAME: 300 detik (5 menit) — asumsi operasional bahwa EP dan TR
+  dijalankan berdekatan dalam satu siklus pemindaian testbed. NILAI INI
+  [PERLU VERIFIKASI] terhadap jadwal cron/interval scan sungguhan Anda
+  di BAB IV — jika interval scan EP/TR lebih lebar dari 5 menit, rule
+  ini akan gagal berkorelasi bukan karena FPR tidak cocok, tapi karena
+  timeframe kadaluarsa. Laporkan nilai timeframe final dan justifikasinya
+  di BAB IV/V, jangan biarkan 300 sbg default yang tidak dijelaskan.
+  ======================================================================
+-->
+
+<rule id="100200" level="10" frequency="1" timeframe="300">
+  <if_sid>100102</if_sid>
+  <field name="cscan_fpr" negate="yes">^NODATA$</field>
+  <if_matched_sid>100101</if_matched_sid>
+  <same_field>cscan_fpr</same_field>
+  <description>CSCAN [KORELASI]: sertifikat/kunci dgn SPKI $(cscan_fpr) terlihat di TR ($(cscan_dom)) DAN sebelumnya di EP ($(cscan_fp)) -- aset yang sama terkonfirmasi lintas-lapis (V.3.6).</description>
+  <group>cscan,cscan_correlation,cscan_correlation_tr_after_ep,</group>
+</rule>
+
+<rule id="100201" level="10" frequency="1" timeframe="300">
+  <if_sid>100101</if_sid>
+  <field name="cscan_fpr" negate="yes">^NODATA$</field>
+  <if_matched_sid>100102</if_matched_sid>
+  <same_field>cscan_fpr</same_field>
+  <description>CSCAN [KORELASI]: sertifikat/kunci dgn SPKI $(cscan_fpr) terlihat di EP ($(cscan_fp)) DAN sebelumnya di TR ($(cscan_dom)) -- aset yang sama terkonfirmasi lintas-lapis (V.3.6).</description>
+  <group>cscan,cscan_correlation,cscan_correlation_ep_after_tr,</group>
+</rule>

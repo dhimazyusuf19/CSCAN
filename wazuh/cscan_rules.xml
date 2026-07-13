@@ -1,0 +1,796 @@
+<!--
+  CSCAN — Wazuh Rules (DIBANGKITKAN OTOMATIS, JANGAN EDIT MANUAL)
+  ======================================================================
+  Dibangkitkan oleh generate_cscan_rules.py dari cscan_dictionary.json
+  versi: 2.2.0-sc-unified
+  Total entri algoritma unik: 92
+
+  Struktur: rule dasar per modul (level 0, hanya pengelompokan) ->
+  rule tingkat SEV per modul (level 0, hanya pengelompokan) ->
+  rule spesifik per algoritma (leaf, level dari peta SEV->level di
+  bawah), berlaku lintas-modul (EP/TR/SC) lewat if_sid gabungan.
+  Bila algoritma tidak dikenali (tidak ada rule spesifik yang cocok),
+  rule tingkat SEV generik tetap memberi alert berbasis field cscan_sev
+  apa adanya, sehingga tidak ada temuan yang jatuh tanpa alert.
+
+  PERINGATAN: jangan mengedit file ini secara manual. Bila kamus
+  berubah, jalankan ulang generate_cscan_rules.py. Mengedit manual akan
+  membuat rules menyimpang dari kamus pada regenerasi berikutnya.
+  ======================================================================
+-->
+
+<rule id="100100" level="0">
+  <decoded_as>cscan</decoded_as>
+  <description>CSCAN: aktivitas pemindaian aset kriptografi terdeteksi.</description>
+  <group>cscan,</group>
+</rule>
+
+<rule id="100101" level="0">
+  <if_sid>100100</if_sid>
+  <decoded_as>cscan-ep</decoded_as>
+  <description>CSCAN [EP]: aset kriptografi terdeteksi pada modul EP.</description>
+  <group>cscan,cscan_ep,</group>
+</rule>
+
+<rule id="100102" level="0">
+  <if_sid>100100</if_sid>
+  <decoded_as>cscan-tr</decoded_as>
+  <description>CSCAN [TR]: aset kriptografi terdeteksi pada modul TR.</description>
+  <group>cscan,cscan_tr,</group>
+</rule>
+
+<rule id="100103" level="0">
+  <if_sid>100100</if_sid>
+  <decoded_as>cscan-sc</decoded_as>
+  <description>CSCAN [SC]: aset kriptografi terdeteksi pada modul SC.</description>
+  <group>cscan,cscan_sc,</group>
+</rule>
+
+<rule id="100111" level="12">
+  <if_sid>100101</if_sid>
+  <field name="cscan_sev">^C$</field>
+  <description>CSCAN [EP]: aset kriptografi severitas Critical terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_ep,cscan_sev_c,</group>
+</rule>
+
+<rule id="100112" level="9">
+  <if_sid>100101</if_sid>
+  <field name="cscan_sev">^H$</field>
+  <description>CSCAN [EP]: aset kriptografi severitas High terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_ep,cscan_sev_h,</group>
+</rule>
+
+<rule id="100113" level="6">
+  <if_sid>100101</if_sid>
+  <field name="cscan_sev">^M$</field>
+  <description>CSCAN [EP]: aset kriptografi severitas Medium terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_ep,cscan_sev_m,</group>
+</rule>
+
+<rule id="100114" level="3">
+  <if_sid>100101</if_sid>
+  <field name="cscan_sev">^L$</field>
+  <description>CSCAN [EP]: aset kriptografi severitas Low terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_ep,cscan_sev_l,</group>
+</rule>
+
+<rule id="100115" level="2">
+  <if_sid>100101</if_sid>
+  <field name="cscan_sev">^I$</field>
+  <description>CSCAN [EP]: aset kriptografi severitas Info terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_ep,cscan_sev_i,</group>
+</rule>
+
+<rule id="100121" level="12">
+  <if_sid>100102</if_sid>
+  <field name="cscan_sev">^C$</field>
+  <description>CSCAN [TR]: aset kriptografi severitas Critical terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_tr,cscan_sev_c,</group>
+</rule>
+
+<rule id="100122" level="9">
+  <if_sid>100102</if_sid>
+  <field name="cscan_sev">^H$</field>
+  <description>CSCAN [TR]: aset kriptografi severitas High terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_tr,cscan_sev_h,</group>
+</rule>
+
+<rule id="100123" level="6">
+  <if_sid>100102</if_sid>
+  <field name="cscan_sev">^M$</field>
+  <description>CSCAN [TR]: aset kriptografi severitas Medium terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_tr,cscan_sev_m,</group>
+</rule>
+
+<rule id="100124" level="3">
+  <if_sid>100102</if_sid>
+  <field name="cscan_sev">^L$</field>
+  <description>CSCAN [TR]: aset kriptografi severitas Low terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_tr,cscan_sev_l,</group>
+</rule>
+
+<rule id="100125" level="2">
+  <if_sid>100102</if_sid>
+  <field name="cscan_sev">^I$</field>
+  <description>CSCAN [TR]: aset kriptografi severitas Info terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_tr,cscan_sev_i,</group>
+</rule>
+
+<rule id="100131" level="12">
+  <if_sid>100103</if_sid>
+  <field name="cscan_sev">^C$</field>
+  <description>CSCAN [SC]: aset kriptografi severitas Critical terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_sc,cscan_sev_c,</group>
+</rule>
+
+<rule id="100132" level="9">
+  <if_sid>100103</if_sid>
+  <field name="cscan_sev">^H$</field>
+  <description>CSCAN [SC]: aset kriptografi severitas High terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_sc,cscan_sev_h,</group>
+</rule>
+
+<rule id="100133" level="6">
+  <if_sid>100103</if_sid>
+  <field name="cscan_sev">^M$</field>
+  <description>CSCAN [SC]: aset kriptografi severitas Medium terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_sc,cscan_sev_m,</group>
+</rule>
+
+<rule id="100134" level="3">
+  <if_sid>100103</if_sid>
+  <field name="cscan_sev">^L$</field>
+  <description>CSCAN [SC]: aset kriptografi severitas Low terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_sc,cscan_sev_l,</group>
+</rule>
+
+<rule id="100135" level="2">
+  <if_sid>100103</if_sid>
+  <field name="cscan_sev">^I$</field>
+  <description>CSCAN [SC]: aset kriptografi severitas Info terdeteksi ($(cscan_alg)) pada $(cscan_fp).</description>
+  <group>cscan,cscan_sc,cscan_sev_i,</group>
+</rule>
+
+<rule id="110000" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^MD5$</field>
+  <description>CSCAN: algoritma MD5 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_md5,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110001" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^SHA1$</field>
+  <description>CSCAN: algoritma SHA1 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha1,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110002" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^SHA224$</field>
+  <description>CSCAN: algoritma SHA224 terdeteksi. Status: Warisan (legacy, pertimbangkan migrasi); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha224,cscan_st_leg,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110003" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHA256$</field>
+  <description>CSCAN: algoritma SHA256 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha256,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110004" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHA384$</field>
+  <description>CSCAN: algoritma SHA384 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha384,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110005" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHA512$</field>
+  <description>CSCAN: algoritma SHA512 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha512,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110006" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHA512_224$</field>
+  <description>CSCAN: algoritma SHA512_224 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha512_224,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110007" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHA512_256$</field>
+  <description>CSCAN: algoritma SHA512_256 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha512_256,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110008" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHA3_224$</field>
+  <description>CSCAN: algoritma SHA3_224 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha3_224,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110009" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHA3_256$</field>
+  <description>CSCAN: algoritma SHA3_256 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha3_256,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110010" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHA3_384$</field>
+  <description>CSCAN: algoritma SHA3_384 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha3_384,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110011" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHA3_512$</field>
+  <description>CSCAN: algoritma SHA3_512 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha3_512,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110012" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHAKE128$</field>
+  <description>CSCAN: algoritma SHAKE128 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_shake128,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110013" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SHAKE256$</field>
+  <description>CSCAN: algoritma SHAKE256 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_shake256,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110014" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^BLAKE2B$</field>
+  <description>CSCAN: algoritma BLAKE2B terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_blake2b,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110015" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^BLAKE2S$</field>
+  <description>CSCAN: algoritma BLAKE2S terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_blake2s,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110016" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^RIPEMD160$</field>
+  <description>CSCAN: algoritma RIPEMD160 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ripemd160,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110017" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^DES56$</field>
+  <description>CSCAN: algoritma DES56 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_des56,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110018" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^3DES168$</field>
+  <description>CSCAN: algoritma 3DES168 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_3des168,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110019" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^RC4$</field>
+  <description>CSCAN: algoritma RC4 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rc4,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110020" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^RC2$</field>
+  <description>CSCAN: algoritma RC2 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rc2,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110021" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^RC5$</field>
+  <description>CSCAN: algoritma RC5 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rc5,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110022" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^IDEA$</field>
+  <description>CSCAN: algoritma IDEA terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_idea,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110023" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^BLOWFISH$</field>
+  <description>CSCAN: algoritma BLOWFISH terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_blowfish,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110024" level="3">
+  <if_sid>100114,100124,100134</if_sid>
+  <field name="cscan_alg">^AES128$</field>
+  <description>CSCAN: algoritma AES128 terdeteksi. Status: Dapat diterima; Risiko kuantum: tahan kuantum (quantum-safe) (severitas Low). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_aes128,cscan_st_acc,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110025" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^AES192$</field>
+  <description>CSCAN: algoritma AES192 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_aes192,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110026" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^AES256$</field>
+  <description>CSCAN: algoritma AES256 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_aes256,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110027" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^CHACHA20$</field>
+  <description>CSCAN: algoritma CHACHA20 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_chacha20,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110028" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^CHACHA20POLY1305$</field>
+  <description>CSCAN: algoritma CHACHA20POLY1305 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_chacha20poly1305,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110029" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^AESGCM$</field>
+  <description>CSCAN: algoritma AESGCM terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_aesgcm,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110030" level="3">
+  <if_sid>100114,100124,100134</if_sid>
+  <field name="cscan_alg">^AESCCM$</field>
+  <description>CSCAN: algoritma AESCCM terdeteksi. Status: Dapat diterima; Risiko kuantum: tahan kuantum (quantum-safe) (severitas Low). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_aesccm,cscan_st_acc,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110031" level="3">
+  <if_sid>100114,100124,100134</if_sid>
+  <field name="cscan_alg">^AESCBC$</field>
+  <description>CSCAN: algoritma AESCBC terdeteksi. Status: Dapat diterima; Risiko kuantum: tahan kuantum (quantum-safe) (severitas Low). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_aescbc,cscan_st_acc,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110032" level="3">
+  <if_sid>100114,100124,100134</if_sid>
+  <field name="cscan_alg">^AESCTR$</field>
+  <description>CSCAN: algoritma AESCTR terdeteksi. Status: Dapat diterima; Risiko kuantum: tahan kuantum (quantum-safe) (severitas Low). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_aesctr,cscan_st_acc,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110033" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^AESECB$</field>
+  <description>CSCAN: algoritma AESECB terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_aesecb,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110034" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^ECB$</field>
+  <description>CSCAN: algoritma ECB terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecb,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110035" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^HMACMD5$</field>
+  <description>CSCAN: algoritma HMACMD5 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_hmacmd5,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110036" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^HMACSHA1$</field>
+  <description>CSCAN: algoritma HMACSHA1 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_hmacsha1,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110037" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^HMACSHA224$</field>
+  <description>CSCAN: algoritma HMACSHA224 terdeteksi. Status: Warisan (legacy, pertimbangkan migrasi); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_hmacsha224,cscan_st_leg,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110038" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^HMACSHA256$</field>
+  <description>CSCAN: algoritma HMACSHA256 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_hmacsha256,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110039" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^HMACSHA384$</field>
+  <description>CSCAN: algoritma HMACSHA384 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_hmacsha384,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110040" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^HMACSHA512$</field>
+  <description>CSCAN: algoritma HMACSHA512 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_hmacsha512,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110041" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^HMACSHA3$</field>
+  <description>CSCAN: algoritma HMACSHA3 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_hmacsha3,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110042" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^WEAKRNG$</field>
+  <description>CSCAN: algoritma WEAKRNG terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_weakrng,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110043" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^PRNG$</field>
+  <description>CSCAN: algoritma PRNG terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_prng,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110044" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^CSPRNG$</field>
+  <description>CSCAN: algoritma CSPRNG terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_csprng,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110045" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^OSRANDOM$</field>
+  <description>CSCAN: algoritma OSRANDOM terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_osrandom,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110046" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^HWRNG$</field>
+  <description>CSCAN: algoritma HWRNG terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_hwrng,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110047" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SECRETS$</field>
+  <description>CSCAN: algoritma SECRETS terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_secrets,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110048" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^URANDOM$</field>
+  <description>CSCAN: algoritma URANDOM terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_urandom,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110049" level="3">
+  <if_sid>100114,100124,100134</if_sid>
+  <field name="cscan_alg">^PBKDF2$</field>
+  <description>CSCAN: algoritma PBKDF2 terdeteksi. Status: Dapat diterima; Risiko kuantum: tahan kuantum (quantum-safe) (severitas Low). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_pbkdf2,cscan_st_acc,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110050" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^BCRYPT$</field>
+  <description>CSCAN: algoritma BCRYPT terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_bcrypt,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110051" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SCRYPT$</field>
+  <description>CSCAN: algoritma SCRYPT terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_scrypt,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110052" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^ARGON2$</field>
+  <description>CSCAN: algoritma ARGON2 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_argon2,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110053" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^HKDF$</field>
+  <description>CSCAN: algoritma HKDF terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_hkdf,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110054" level="3">
+  <if_sid>100114,100124,100134</if_sid>
+  <field name="cscan_alg">^CONCATKDF$</field>
+  <description>CSCAN: algoritma CONCATKDF terdeteksi. Status: Dapat diterima; Risiko kuantum: tahan kuantum (quantum-safe) (severitas Low). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_concatkdf,cscan_st_acc,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110055" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^MD5CRYPT$</field>
+  <description>CSCAN: algoritma MD5CRYPT terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_md5crypt,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110056" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^SHA1CRYPT$</field>
+  <description>CSCAN: algoritma SHA1CRYPT terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: risiko kuantum belum ditentukan (quantum-undetermined) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_sha1crypt,cscan_st_dep,cscan_qr_qu,</group>
+</rule>
+
+<rule id="110057" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^RSA512$</field>
+  <description>CSCAN: algoritma RSA512 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rsa512,cscan_st_dep,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110058" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^RSA768$</field>
+  <description>CSCAN: algoritma RSA768 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rsa768,cscan_st_dep,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110059" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^RSA1024$</field>
+  <description>CSCAN: algoritma RSA1024 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rsa1024,cscan_st_dep,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110060" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^RSA2048$</field>
+  <description>CSCAN: algoritma RSA2048 terdeteksi. Status: Warisan (legacy, pertimbangkan migrasi); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rsa2048,cscan_st_leg,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110061" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^RSA3072$</field>
+  <description>CSCAN: algoritma RSA3072 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rsa3072,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110062" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^RSA4096$</field>
+  <description>CSCAN: algoritma RSA4096 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rsa4096,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110063" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^RSA7680$</field>
+  <description>CSCAN: algoritma RSA7680 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_rsa7680,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110064" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^DSA1024$</field>
+  <description>CSCAN: algoritma DSA1024 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_dsa1024,cscan_st_dep,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110065" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^DSA2048$</field>
+  <description>CSCAN: algoritma DSA2048 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_dsa2048,cscan_st_dep,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110066" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^DSA3072$</field>
+  <description>CSCAN: algoritma DSA3072 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_dsa3072,cscan_st_dep,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110067" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^ECDSA192$</field>
+  <description>CSCAN: algoritma ECDSA192 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdsa192,cscan_st_dep,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110068" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^ECDSA224$</field>
+  <description>CSCAN: algoritma ECDSA224 terdeteksi. Status: Warisan (legacy, pertimbangkan migrasi); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdsa224,cscan_st_leg,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110069" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^ECDSA256$</field>
+  <description>CSCAN: algoritma ECDSA256 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdsa256,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110070" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^ECDSA384$</field>
+  <description>CSCAN: algoritma ECDSA384 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdsa384,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110071" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^ECDSA521$</field>
+  <description>CSCAN: algoritma ECDSA521 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdsa521,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110072" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^ECDH192$</field>
+  <description>CSCAN: algoritma ECDH192 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdh192,cscan_st_dep,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110073" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^ECDH224$</field>
+  <description>CSCAN: algoritma ECDH224 terdeteksi. Status: Warisan (legacy, pertimbangkan migrasi); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdh224,cscan_st_leg,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110074" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^ECDH256$</field>
+  <description>CSCAN: algoritma ECDH256 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdh256,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110075" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^ECDH384$</field>
+  <description>CSCAN: algoritma ECDH384 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdh384,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110076" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^ECDH521$</field>
+  <description>CSCAN: algoritma ECDH521 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ecdh521,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110077" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^ED25519$</field>
+  <description>CSCAN: algoritma ED25519 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ed25519,cscan_st_rec,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110078" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^ED448$</field>
+  <description>CSCAN: algoritma ED448 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_ed448,cscan_st_rec,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110079" level="12">
+  <if_sid>100111,100121,100131</if_sid>
+  <field name="cscan_alg">^DH1024$</field>
+  <description>CSCAN: algoritma DH1024 terdeteksi. Status: Usang (deprecated, wajib segera diganti); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Critical). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_dh1024,cscan_st_dep,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110080" level="9">
+  <if_sid>100112,100122,100132</if_sid>
+  <field name="cscan_alg">^DH2048$</field>
+  <description>CSCAN: algoritma DH2048 terdeteksi. Status: Warisan (legacy, pertimbangkan migrasi); Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas High). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_dh2048,cscan_st_leg,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110081" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^DH3072$</field>
+  <description>CSCAN: algoritma DH3072 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_dh3072,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110082" level="6">
+  <if_sid>100113,100123,100133</if_sid>
+  <field name="cscan_alg">^DH4096$</field>
+  <description>CSCAN: algoritma DH4096 terdeteksi. Status: Dapat diterima; Risiko kuantum: rentan terhadap komputer kuantum (quantum-vulnerable) (severitas Medium). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_dh4096,cscan_st_acc,cscan_qr_qv,</group>
+</rule>
+
+<rule id="110083" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^MLKEM512$</field>
+  <description>CSCAN: algoritma MLKEM512 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_mlkem512,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110084" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^MLKEM768$</field>
+  <description>CSCAN: algoritma MLKEM768 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_mlkem768,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110085" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^MLKEM1024$</field>
+  <description>CSCAN: algoritma MLKEM1024 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_mlkem1024,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110086" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^MLDSA44$</field>
+  <description>CSCAN: algoritma MLDSA44 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_mldsa44,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110087" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^MLDSA65$</field>
+  <description>CSCAN: algoritma MLDSA65 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_mldsa65,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110088" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^MLDSA87$</field>
+  <description>CSCAN: algoritma MLDSA87 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_mldsa87,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110089" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SLHDSA128$</field>
+  <description>CSCAN: algoritma SLHDSA128 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_slhdsa128,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110090" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SLHDSA192$</field>
+  <description>CSCAN: algoritma SLHDSA192 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_slhdsa192,cscan_st_rec,cscan_qr_qs,</group>
+</rule>
+
+<rule id="110091" level="2">
+  <if_sid>100115,100125,100135</if_sid>
+  <field name="cscan_alg">^SLHDSA256$</field>
+  <description>CSCAN: algoritma SLHDSA256 terdeteksi. Status: Direkomendasikan (target PQC); Risiko kuantum: tahan kuantum (quantum-safe) (severitas Info). ($(cscan_fp))</description>
+  <group>cscan,cscan_alg_slhdsa256,cscan_st_rec,cscan_qr_qs,</group>
+</rule>

@@ -1,0 +1,59 @@
+<!--
+  CSCAN — Wazuh Decoder
+  ======================================================================
+  Mengurai baris log pipe-delimited yang dihasilkan oleh build_log() pada
+  ketiga modul CSCAN (ep_scanner.py, tr_scanner_active.py, sc_scanner_fixed.py).
+
+  Arsitektur: satu decoder induk ("cscan") mengenali dan mengurai prefiks
+  yang sama pada ketiga modul (CSCAN|MOD:...|TS:...|HID:...|), lalu tiga
+  decoder anak (cscan-ep, cscan-tr, cscan-sc) masing-masing mengurai sisa
+  baris sesuai field spesifik modulnya, dipilih otomatis oleh Wazuh
+  berdasarkan <prematch> tiap anak (nilai MOD).
+
+  Catatan arsitektural penting ("sumber tunggal"): decoder ini TIDAK
+  menyimpan pengetahuan klasifikasi apa pun (tidak ada daftar algoritma,
+  tidak ada ambang keylength). ST/QR/SEV sudah dihitung oleh Python dari
+  cscan_dictionary.json SEBELUM baris log ini dibuat; decoder di sini
+  hanya mengekstrak field apa adanya sebagai teks. Dengan demikian
+  keberadaan decoder ini tidak menciptakan sumber klasifikasi kedua.
+  ia murni lapisan parsing, konsisten dengan klaim III.3.3.d.
+
+  Semua field bertipe teks bebas (FP, LIB, FN, DOM, IP, CS, ISS, SUB, dst.)
+  sudah melalui sanitize() di sisi scanner, yang mengganti karakter '|'
+  dengan '_', sehingga pola tangkap [^|]+ per field aman digunakan dan
+  tidak akan salah menggeser batas antar-field akibat pipe tak terduga
+  di dalam nilai (mis. path Windows, nama fungsi dengan tanda kutip).
+  ======================================================================
+-->
+<decoder name="cscan">
+  <prematch>^CSCAN\|MOD:</prematch>
+  <regex>^CSCAN\|MOD:([^|]+)\|TS:([^|]+)\|HID:([^|]+)\|</regex>
+  <order>cscan_mod, cscan_ts, cscan_hid</order>
+</decoder>
+
+<!-- MOD:EP — ep_scanner.py
+     CSCAN|MOD:EP|TS:..|HID:..|FP:..|FT:..|ALG:..|KL:..|EXP:..|ISS:..|SUB:..|OS:..|ST:..|QR:..|SEV:..|FPR:..|REASON:.. -->
+<decoder name="cscan-ep">
+  <parent>cscan</parent>
+  <prematch>^CSCAN\|MOD:EP\|</prematch>
+  <regex offset="after_parent">^FP:([^|]+)\|FT:([^|]+)\|ALG:([^|]+)\|KL:([^|]+)\|EXP:([^|]+)\|ISS:([^|]+)\|SUB:([^|]+)\|OS:([^|]+)\|ST:([^|]+)\|QR:([^|]+)\|SEV:([^|]+)\|FPR:([^|]+)\|REASON:([^|]+)$</regex>
+  <order>cscan_fp, cscan_ft, cscan_alg, cscan_kl, cscan_exp, cscan_iss, cscan_sub, cscan_os, cscan_st, cscan_qr, cscan_sev, cscan_fpr, cscan_reason</order>
+</decoder>
+
+<!-- MOD:TR — tr_scanner_active.py
+     CSCAN|MOD:TR|TS:..|HID:..|SRC:..|DOM:..|IP:..|PRT:..|VER:..|CS:..|ALG:..|KL:..|EXP:..|ISS:..|SUB:..|DAYS:..|ST:..|QR:..|SEV:..|FPR:.. -->
+<decoder name="cscan-tr">
+  <parent>cscan</parent>
+  <prematch>^CSCAN\|MOD:TR\|</prematch>
+  <regex offset="after_parent">^SRC:([^|]+)\|DOM:([^|]+)\|IP:([^|]+)\|PRT:([^|]+)\|VER:([^|]+)\|CS:([^|]+)\|ALG:([^|]+)\|KL:([^|]+)\|EXP:([^|]+)\|ISS:([^|]+)\|SUB:([^|]+)\|DAYS:([^|]+)\|ST:([^|]+)\|QR:([^|]+)\|SEV:([^|]+)\|FPR:([^|]+)$</regex>
+  <order>cscan_src, cscan_dom, cscan_ip, cscan_prt, cscan_ver, cscan_cs, cscan_alg, cscan_kl, cscan_exp, cscan_iss, cscan_sub, cscan_days, cscan_st, cscan_qr, cscan_sev, cscan_fpr</order>
+</decoder>
+
+<!-- MOD:SC — sc_scanner_fixed.py
+     CSCAN|MOD:SC|TS:..|HID:..|FP:..|LANG:..|LIB:..|FN:..|ALG:..|KL:..|ISSUE:..|ISSUETYPE:..|LINE:..|ST:..|QR:..|SEV:.. -->
+<decoder name="cscan-sc">
+  <parent>cscan</parent>
+  <prematch>^CSCAN\|MOD:SC\|</prematch>
+  <regex offset="after_parent">^FP:([^|]+)\|LANG:([^|]+)\|LIB:([^|]+)\|FN:([^|]+)\|ALG:([^|]+)\|KL:([^|]+)\|ISSUE:([^|]+)\|ISSUETYPE:([^|]+)\|LINE:([^|]+)\|ST:([^|]+)\|QR:([^|]+)\|SEV:([^|]+)$</regex>
+  <order>cscan_fp, cscan_lang, cscan_lib, cscan_fn, cscan_alg, cscan_kl, cscan_issue, cscan_issuetype, cscan_line, cscan_st, cscan_qr, cscan_sev</order>
+</decoder>

@@ -1,0 +1,10 @@
+{
+  "scan_paths": {
+    "windows": ["C:\\cscan\\assets", "C:\\CSCAN-Test"],
+    "linux": []
+  },
+  "exclude_dirs": {
+    "windows": [],
+    "linux": []
+  }
+}

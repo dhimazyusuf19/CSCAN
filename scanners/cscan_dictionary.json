@@ -1,0 +1,2017 @@
+{
+  "_meta": {
+    "version": "2.2.0-sc-unified",
+    "description": "Kamus klasifikasi kriptografi tunggal CSCAN (gabungan crypto_dictionary + cscan_dictionary).",
+    "consolidation_note": "Digabung aditif: entri unik di-union; pada tumpang-tindih nilai cscan dipertahankan (nol regresi).",
+    "sources_asserted": "Glosarium Kriptografi CSCAN — digunakan oleh tr_scanner_active.py, ep_scanner.py, sc_scanner_fixed.py",
+    "pending_verification": [
+      "ssh_alg_map — token SSH perlu penjangkaran (RFC 9142/8332, catatan OpenSSH)",
+      "Seluruh nilai ST/QR/SEV perlu jejak sumber per-entri sebelum sidang",
+      "PQC muncul ganda: alg_map (MLKEM/MLDSA/SLHDSA, sized) & pqc_map (ML-KEM/ML-DSA/KYBER/DILITHIUM...). Tetapkan penamaan kanonik FIPS (ML-KEM/ML-DSA/SLH-DSA) & lokasi tunggal."
+    ],
+    "prev_meta_cscan": "",
+    "notes": "v2.1.0: ssh_alg_map diperluas + _ssh_alg_sources (jangkar RFC/NIST/OpenSSH).",
+    "resolution_log": [
+      "2.2.0: _pending_keylength_conflict dihapus. Skema 'crypto_version' dibuang karena entri RSA recommended_above=7680 melanggar kebijakan ST (REC hanya untuk target PQC). keylength_thresholds (band-based) dan alg_map (diskrit) dikonfirmasi konsisten satu sama lain untuk RSA/EC/DH dan dijadikan sumber tunggal. sc_scanner_fixed.py direfaktor agar membaca keylength_thresholds dari kamus ini, bukan hardcode.",
+      "2.2.0: SEV EC-192/ECDH-192 (H->C), EC-224/ECDH-224 (M->H), BLOWFISH (H->C) dikoreksi agar konsisten dengan derive_sev() di cscan_classify.py (diverifikasi via test_sev_consistency.py yang diperbaiki). Lihat catatan RC2/RC5/ECB/AESECB untuk item yang masih perlu keputusan peneliti (bukan bug, tapi pilihan kebijakan)."
+    ]
+  },
+  "severity_order": {
+    "C": 4,
+    "H": 3,
+    "M": 2,
+    "L": 1,
+    "I": 0
+  },
+  "status_order": {
+    "DEP": 4,
+    "LEG": 3,
+    "ACC": 2,
+    "REC": 1,
+    "UNK": 0
+  },
+  "alg_map": {
+    "_comment": "Format: [alg_code, ST, QR, SEV]. Key: algoritma → ukuran_kunci (string).",
+    "RSA": {
+      "512": [
+        "RSA512",
+        "DEP",
+        "QV",
+        "C"
+      ],
+      "768": [
+        "RSA768",
+        "DEP",
+        "QV",
+        "C"
+      ],
+      "1024": [
+        "RSA1024",
+        "DEP",
+        "QV",
+        "C"
+      ],
+      "2048": [
+        "RSA2048",
+        "LEG",
+        "QV",
+        "H"
+      ],
+      "3072": [
+        "RSA3072",
+        "ACC",
+        "QV",
+        "M"
+      ],
+      "4096": [
+        "RSA4096",
+        "ACC",
+        "QV",
+        "M"
+      ],
+      "7680": [
+        "RSA7680",
+        "ACC",
+        "QV",
+        "M"
+      ]
+    },
+    "DSA": {
+      "1024": [
+        "DSA1024",
+        "DEP",
+        "QV",
+        "C"
+      ],
+      "2048": [
+        "DSA2048",
+        "DEP",
+        "QV",
+        "H"
+      ],
+      "3072": [
+        "DSA3072",
+        "DEP",
+        "QV",
+        "H"
+      ]
+    },
+    "EC": {
+      "192": [
+        "ECDSA192",
+        "DEP",
+        "QV",
+        "C"
+      ],
+      "224": [
+        "ECDSA224",
+        "LEG",
+        "QV",
+        "H"
+      ],
+      "256": [
+        "ECDSA256",
+        "ACC",
+        "QV",
+        "M"
+      ],
+      "384": [
+        "ECDSA384",
+        "ACC",
+        "QV",
+        "M"
+      ],
+      "521": [
+        "ECDSA521",
+        "ACC",
+        "QV",
+        "M"
+      ]
+    },
+    "ECDH": {
+      "192": [
+        "ECDH192",
+        "DEP",
+        "QV",
+        "C"
+      ],
+      "224": [
+        "ECDH224",
+        "LEG",
+        "QV",
+        "H"
+      ],
+      "256": [
+        "ECDH256",
+        "ACC",
+        "QV",
+        "M"
+      ],
+      "384": [
+        "ECDH384",
+        "ACC",
+        "QV",
+        "M"
+      ],
+      "521": [
+        "ECDH521",
+        "ACC",
+        "QV",
+        "M"
+      ]
+    },
+    "ED25519": {
+      "256": [
+        "ED25519",
+        "REC",
+        "QV",
+        "M"
+      ]
+    },
+    "ED448": {
+      "448": [
+        "ED448",
+        "REC",
+        "QV",
+        "M"
+      ]
+    },
+    "DH": {
+      "1024": [
+        "DH1024",
+        "DEP",
+        "QV",
+        "C"
+      ],
+      "2048": [
+        "DH2048",
+        "LEG",
+        "QV",
+        "H"
+      ],
+      "3072": [
+        "DH3072",
+        "ACC",
+        "QV",
+        "M"
+      ],
+      "4096": [
+        "DH4096",
+        "ACC",
+        "QV",
+        "M"
+      ]
+    },
+    "MLKEM": {
+      "512": [
+        "MLKEM512",
+        "REC",
+        "QS",
+        "I"
+      ],
+      "768": [
+        "MLKEM768",
+        "REC",
+        "QS",
+        "I"
+      ],
+      "1024": [
+        "MLKEM1024",
+        "REC",
+        "QS",
+        "I"
+      ]
+    },
+    "MLDSA": {
+      "44": [
+        "MLDSA44",
+        "REC",
+        "QS",
+        "I"
+      ],
+      "65": [
+        "MLDSA65",
+        "REC",
+        "QS",
+        "I"
+      ],
+      "87": [
+        "MLDSA87",
+        "REC",
+        "QS",
+        "I"
+      ]
+    },
+    "SLHDSA": {
+      "128": [
+        "SLHDSA128",
+        "REC",
+        "QS",
+        "I"
+      ],
+      "192": [
+        "SLHDSA192",
+        "REC",
+        "QS",
+        "I"
+      ],
+      "256": [
+        "SLHDSA256",
+        "REC",
+        "QS",
+        "I"
+      ]
+    }
+  },
+  "hash_map": {
+    "_comment": "Format: [alg_code, ST, QR, SEV]. Key: nama hash lowercase (strip tanda baca).",
+    "md5": [
+      "MD5",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "sha1": [
+      "SHA1",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "sha224": [
+      "SHA224",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "sha256": [
+      "SHA256",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "sha384": [
+      "SHA384",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "sha512": [
+      "SHA512",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "sha512_224": [
+      "SHA512_224",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "sha512_256": [
+      "SHA512_256",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "sha3_224": [
+      "SHA3_224",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "sha3_256": [
+      "SHA3_256",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "sha3_384": [
+      "SHA3_384",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "sha3_512": [
+      "SHA3_512",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "shake_128": [
+      "SHAKE128",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "shake_256": [
+      "SHAKE256",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "blake2b": [
+      "BLAKE2B",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "blake2s": [
+      "BLAKE2S",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "ripemd160": [
+      "RIPEMD160",
+      "DEP",
+      "QU",
+      "H"
+    ]
+  },
+  "symmetric_map": {
+    "_comment": "Format: [alg_code, ST, QR, SEV]. Untuk deteksi di source code (sc_scanner).",
+    "DES": [
+      "DES56",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "3DES": [
+      "3DES168",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "TDES": [
+      "3DES168",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "RC4": [
+      "RC4",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "RC2": [
+      "RC2",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "RC5": [
+      "RC5",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "IDEA": [
+      "IDEA",
+      "DEP",
+      "QU",
+      "H"
+    ],
+    "BLOWFISH": [
+      "BLOWFISH",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "AES128": [
+      "AES128",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "AES192": [
+      "AES192",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "AES256": [
+      "AES256",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "CHACHA20": [
+      "CHACHA20",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "CHACHA20POLY1305": [
+      "CHACHA20POLY1305",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "AESGCM": [
+      "AESGCM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "AESCCM": [
+      "AESCCM",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "AESCBC": [
+      "AESCBC",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "AESCTR": [
+      "AESCTR",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "AESECB": [
+      "AESECB",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "ECB": [
+      "ECB",
+      "DEP",
+      "QU",
+      "C"
+    ]
+  },
+  "mode_map": {
+    "_comment": "Format: [mode_code, ST, QR, SEV]. Mode operasi cipher simetris.",
+    "ECB": [
+      "ECB",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "CBC": [
+      "CBC",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "CFB": [
+      "CFB",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "OFB": [
+      "OFB",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "CTR": [
+      "CTR",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "GCM": [
+      "GCM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "CCM": [
+      "CCM",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "SIV": [
+      "SIV",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "OCB": [
+      "OCB",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "XTS": [
+      "XTS",
+      "ACC",
+      "QS",
+      "L"
+    ]
+  },
+  "tls_version_map": {
+    "_comment": "Format: [ver_code, ST, SEV]. Referensi: NIST SP 800-52 Rev 2, RFC 8446.",
+    "SSLv2": [
+      "SSL2",
+      "DEP",
+      "C"
+    ],
+    "SSLv3": [
+      "SSL3",
+      "DEP",
+      "C"
+    ],
+    "TLSv1": [
+      "TLS10",
+      "DEP",
+      "C"
+    ],
+    "TLSv1.0": [
+      "TLS10",
+      "DEP",
+      "C"
+    ],
+    "TLSv1.1": [
+      "TLS11",
+      "DEP",
+      "C"
+    ],
+    "TLSv1.2": [
+      "TLS12",
+      "ACC",
+      "M"
+    ],
+    "TLSv1.3": [
+      "TLS13",
+      "REC",
+      "I"
+    ]
+  },
+  "cipher_map": {
+    "_comment": "Format: [cs_code, ST, SEV]. Substring match terhadap nama cipher suite (uppercase). Referensi: IANA TLS Registry + NIST SP 800-52 Rev 2.",
+    "AES_128_GCM": [
+      "AES128GCM",
+      "REC",
+      "I"
+    ],
+    "AES_256_GCM": [
+      "AES256GCM",
+      "REC",
+      "I"
+    ],
+    "AES_128_CCM": [
+      "AES128CCM",
+      "ACC",
+      "L"
+    ],
+    "AES_256_CCM": [
+      "AES256CCM",
+      "ACC",
+      "L"
+    ],
+    "AES_128_CBC": [
+      "AES128CBC",
+      "ACC",
+      "M"
+    ],
+    "AES_256_CBC": [
+      "AES256CBC",
+      "ACC",
+      "M"
+    ],
+    "AES_128_CTR": [
+      "AES128CTR",
+      "ACC",
+      "M"
+    ],
+    "AES_256_CTR": [
+      "AES256CTR",
+      "ACC",
+      "M"
+    ],
+    "CHACHA20_POLY1305": [
+      "CHACHA20",
+      "REC",
+      "I"
+    ],
+    "3DES_EDE_CBC": [
+      "3DES",
+      "DEP",
+      "C"
+    ],
+    "DES_CBC": [
+      "DES",
+      "DEP",
+      "C"
+    ],
+    "RC4": [
+      "RC4",
+      "DEP",
+      "C"
+    ],
+    "RC2": [
+      "RC2",
+      "DEP",
+      "C"
+    ],
+    "NULL": [
+      "NULL",
+      "DEP",
+      "C"
+    ],
+    "EXPORT": [
+      "EXPORT",
+      "DEP",
+      "C"
+    ],
+    "ANON": [
+      "ANON",
+      "DEP",
+      "C"
+    ],
+    "ADH": [
+      "ANON",
+      "DEP",
+      "C"
+    ],
+    "AECDH": [
+      "ANON",
+      "DEP",
+      "C"
+    ],
+    "ARIA_128_GCM": [
+      "ARIA128GCM",
+      "ACC",
+      "M"
+    ],
+    "ARIA_256_GCM": [
+      "ARIA256GCM",
+      "ACC",
+      "M"
+    ],
+    "CAMELLIA_128": [
+      "CAM128",
+      "ACC",
+      "M"
+    ],
+    "CAMELLIA_256": [
+      "CAM256",
+      "ACC",
+      "M"
+    ]
+  },
+  "pqc_map": {
+    "_comment": "Format: [alg_code, ST, QR, SEV]. Algoritma Post-Quantum Cryptography (NIST SP 1800-38B, FIPS 203/204/205).",
+    "MLKEM": [
+      "MLKEM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "ML-KEM": [
+      "MLKEM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "KYBER": [
+      "MLKEM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "MLDSA": [
+      "MLDSA",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "ML-DSA": [
+      "MLDSA",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "DILITHIUM": [
+      "MLDSA",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "SLHDSA": [
+      "SLHDSA",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "SLH-DSA": [
+      "SLHDSA",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "SPHINCS+": [
+      "SLHDSA",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "FALCON": [
+      "FALCON",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "FRODOKEM": [
+      "FRODOKEM",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "BIKE": [
+      "BIKE",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "HQC": [
+      "HQC",
+      "ACC",
+      "QS",
+      "L"
+    ]
+  },
+  "hmac_map": {
+    "_comment": "Format: [alg_code, ST, QR, SEV]. Berdasarkan hash yang digunakan di HMAC.",
+    "HMACMD5": [
+      "HMACMD5",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "HMACSHA1": [
+      "HMACSHA1",
+      "DEP",
+      "QU",
+      "H"
+    ],
+    "HMACSHA224": [
+      "HMACSHA224",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "HMACSHA256": [
+      "HMACSHA256",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "HMACSHA384": [
+      "HMACSHA384",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "HMACSHA512": [
+      "HMACSHA512",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "HMACSHA3": [
+      "HMACSHA3",
+      "REC",
+      "QS",
+      "I"
+    ]
+  },
+  "rng_map": {
+    "_comment": "Format: [alg_code, ST, QR, SEV]. Klasifikasi sumber randomness.",
+    "WEAKRNG": [
+      "WEAKRNG",
+      "DEP",
+      "QU",
+      "H"
+    ],
+    "PRNG": [
+      "PRNG",
+      "DEP",
+      "QU",
+      "H"
+    ],
+    "CSPRNG": [
+      "CSPRNG",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "OSRANDOM": [
+      "OSRANDOM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "HWRNG": [
+      "HWRNG",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "RANDOM": [
+      "WEAKRNG",
+      "DEP",
+      "QU",
+      "H"
+    ],
+    "SECRETS": [
+      "SECRETS",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "URANDOM": [
+      "URANDOM",
+      "REC",
+      "QS",
+      "I"
+    ]
+  },
+  "kdf_map": {
+    "_comment": "Format: [alg_code, ST, QR, SEV]. Key Derivation Functions.",
+    "PBKDF2": [
+      "PBKDF2",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "BCRYPT": [
+      "BCRYPT",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "SCRYPT": [
+      "SCRYPT",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "ARGON2": [
+      "ARGON2",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "HKDF": [
+      "HKDF",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "CONCATKDF": [
+      "CONCATKDF",
+      "ACC",
+      "QS",
+      "L"
+    ],
+    "MD5CRYPT": [
+      "MD5CRYPT",
+      "DEP",
+      "QU",
+      "C"
+    ],
+    "SHA1CRYPT": [
+      "SHA1CRYPT",
+      "DEP",
+      "QU",
+      "C"
+    ]
+  },
+  "padding_map": {
+    "_comment": "Format: [pad_code, ST, SEV]. Skema padding kriptografi.",
+    "PKCS1V15": [
+      "PKCS1V15",
+      "LEG",
+      "H"
+    ],
+    "OAEP": [
+      "OAEP",
+      "REC",
+      "I"
+    ],
+    "PSS": [
+      "PSS",
+      "REC",
+      "I"
+    ],
+    "PKCS5": [
+      "PKCS5",
+      "ACC",
+      "M"
+    ],
+    "PKCS7": [
+      "PKCS7",
+      "ACC",
+      "M"
+    ],
+    "NOPAD": [
+      "NOPAD",
+      "DEP",
+      "C"
+    ],
+    "ZEROPAD": [
+      "ZEROPAD",
+      "DEP",
+      "H"
+    ]
+  },
+  "keylength_thresholds": {
+    "_comment": "Ambang batas key length per algoritma untuk klasifikasi ST dan SEV.",
+    "RSA": [
+      {
+        "max": 1023,
+        "st": "DEP",
+        "sev": "C"
+      },
+      {
+        "max": 2047,
+        "st": "DEP",
+        "sev": "C"
+      },
+      {
+        "max": 2048,
+        "st": "LEG",
+        "sev": "H"
+      },
+      {
+        "max": 3071,
+        "st": "LEG",
+        "sev": "H"
+      },
+      {
+        "max": 4096,
+        "st": "ACC",
+        "sev": "M"
+      },
+      {
+        "max": 99999,
+        "st": "ACC",
+        "sev": "M"
+      }
+    ],
+    "DSA": [
+      {
+        "max": 1023,
+        "st": "DEP",
+        "sev": "C"
+      },
+      {
+        "max": 2047,
+        "st": "DEP",
+        "sev": "H"
+      },
+      {
+        "max": 99999,
+        "st": "DEP",
+        "sev": "H"
+      }
+    ],
+    "EC": [
+      {
+        "max": 191,
+        "st": "DEP",
+        "sev": "C"
+      },
+      {
+        "max": 223,
+        "st": "DEP",
+        "sev": "H"
+      },
+      {
+        "max": 255,
+        "st": "LEG",
+        "sev": "M"
+      },
+      {
+        "max": 99999,
+        "st": "ACC",
+        "sev": "M"
+      }
+    ],
+    "AES": [
+      {
+        "max": 127,
+        "st": "DEP",
+        "sev": "C"
+      },
+      {
+        "max": 128,
+        "st": "ACC",
+        "sev": "L"
+      },
+      {
+        "max": 191,
+        "st": "ACC",
+        "sev": "L"
+      },
+      {
+        "max": 256,
+        "st": "REC",
+        "sev": "I"
+      },
+      {
+        "max": 99999,
+        "st": "REC",
+        "sev": "I"
+      }
+    ],
+    "DH": [
+      {
+        "max": 1023,
+        "st": "DEP",
+        "sev": "C"
+      },
+      {
+        "max": 2047,
+        "st": "LEG",
+        "sev": "H"
+      },
+      {
+        "max": 3071,
+        "st": "ACC",
+        "sev": "M"
+      },
+      {
+        "max": 99999,
+        "st": "ACC",
+        "sev": "M"
+      }
+    ]
+  },
+  "file_type_map": {
+    "_comment": "Ekstensi file kriptografi untuk ep_scanner. Format: ekstensi → kode tipe.",
+    ".pem": "PEM",
+    ".key": "KEY",
+    ".crt": "CRT",
+    ".cer": "CRT",
+    ".der": "DER",
+    ".pfx": "PFX",
+    ".p12": "PFX",
+    ".csr": "CSR",
+    ".pub": "PUB",
+    ".ppk": "PPK",
+    ".asc": "ASC",
+    ".gpg": "GPG",
+    ".pgp": "PGP",
+    ".jks": "JKS",
+    ".keystore": "JKS",
+    ".kdb": "KDB",
+    ".ovpn": "OVP",
+    ".p7b": "PKCS7",
+    ".p7c": "PKCS7",
+    ".p8": "PKCS8",
+    ".p10": "CSR",
+    ".spc": "PKCS7"
+  },
+  "issuer_map": {
+    "_comment": "Penyederhanaan nama issuer CA ke kode pendek. Key: substring uppercase dari nama issuer.",
+    "LET'S ENCRYPT": "LETSENCRYPT",
+    "LETSENCRYPT": "LETSENCRYPT",
+    "DIGICERT": "DIGICERT",
+    "COMODO": "SECTIGO",
+    "SECTIGO": "SECTIGO",
+    "GLOBALSIGN": "GLOBALSIGN",
+    "MICROSOFT": "MICROSOFT",
+    "VERISIGN": "VERISIGN",
+    "GOOGLE": "GOOGLECA",
+    "AMAZON": "AMAZONTRUST",
+    "ENTRUST": "ENTRUST",
+    "GODADDY": "GODADDY",
+    "THAWTE": "THAWTE",
+    "GEOTRUST": "GEOTRUST",
+    "IDENTRUST": "IDENTRUST",
+    "ACTALIS": "ACTALIS",
+    "BUYPASS": "BUYPASS",
+    "CERTUM": "CERTUM",
+    "HARICA": "HARICA",
+    "SWISSSIGN": "SWISSSIGN",
+    "TELESEC": "TELESEC",
+    "TRUSTWAVE": "TRUSTWAVE",
+    "USERTRUST": "SECTIGO",
+    "CLOUDFLARE": "CLOUDFLARE",
+    "ZEROSSL": "ZEROSSL"
+  },
+  "lang_extensions": {
+    "_comment": "Ekstensi file source code untuk sc_scanner. Format: ekstensi → kode bahasa.",
+    ".py": "PY",
+    ".pyw": "PY",
+    ".js": "JS",
+    ".mjs": "JS",
+    ".cjs": "JS",
+    ".ts": "TS",
+    ".tsx": "TS",
+    ".java": "JAVA",
+    ".kt": "KOTLIN",
+    ".go": "GO",
+    ".rb": "RUBY",
+    ".php": "PHP",
+    ".cs": "CSHARP",
+    ".cpp": "CPP",
+    ".c": "C",
+    ".rs": "RUST",
+    ".swift": "SWIFT"
+  },
+  "skip_dirs": {
+    "_comment": "Direktori yang di-skip secara default saat scan.",
+    "linux": [
+      "/proc",
+      "/sys",
+      "/dev",
+      "/run",
+      "/snap",
+      "/var/log/cscan"
+    ],
+    "windows": [
+      "C:\\Windows\\WinSxS",
+      "C:\\Windows\\Installer",
+      "C:\\Windows\\servicing",
+      "C:\\Windows\\assembly",
+      "C:\\Windows\\Microsoft.NET",
+      "C:\\$Recycle.Bin",
+      "C:\\System Volume Information",
+      "C:\\ProgramData\\cscan"
+    ],
+    "source_code": [
+      ".git",
+      ".svn",
+      ".hg",
+      "node_modules",
+      "__pycache__",
+      ".pytest_cache",
+      "venv",
+      ".venv",
+      "env",
+      "dist",
+      "build",
+      "target",
+      ".gradle",
+      ".idea",
+      ".vscode",
+      ".mypy_cache",
+      "coverage",
+      ".coverage",
+      "htmlcov",
+      "eggs",
+      ".eggs",
+      "*.egg-info",
+      ".tox",
+      ".nox"
+    ]
+  },
+  "crypto_hidden_dirs": {
+    "_comment": "Direktori hidden Linux yang tetap di-scan karena berisi aset kriptografi.",
+    "linux": [
+      ".ssh",
+      ".gnupg",
+      ".pki",
+      ".cert",
+      ".ssl",
+      ".tls",
+      ".certs"
+    ]
+  },
+  "issue_codes": {
+    "_comment": "Kode issue yang digunakan di log ISSUE field (sc_scanner).",
+    "BROKENHASH": "Hash algorithm yang sudah tidak aman (MD5, SHA-1)",
+    "WEAKALG": "Algoritma simetris yang lemah atau usang (DES, 3DES, RC4)",
+    "WEAKPRIM": "Primitive kriptografi dengan kelemahan keamanan",
+    "WEAKPAD": "Skema padding yang rentan (PKCS1v15 untuk enkripsi)",
+    "WEAKMODE": "Mode operasi yang tidak aman (ECB)",
+    "WEAKRNG": "Sumber randomness yang tidak kriptografis aman",
+    "WEAKKL": "Ukuran kunci di bawah threshold minimum yang direkomendasikan",
+    "HARDCODE": "Nilai kriptografi ter-hardcode di source code",
+    "HARDKEY": "Private key atau API key ter-hardcode",
+    "HARDPASS": "Password atau secret ter-hardcode",
+    "HARDIV": "IV/nonce ter-hardcode (berpotensi reuse)",
+    "HARDSALT": "Salt ter-hardcode (melemahkan derivasi kunci)",
+    "ECBMODE": "Penggunaan mode ECB yang tidak aman",
+    "QVALG": "Algoritma rentan terhadap serangan komputer kuantum",
+    "DEPLIB": "Library kriptografi yang sudah deprecated atau tidak aktif",
+    "DEPUSE": "Penggunaan fungsi atau library yang sudah tidak direkomendasikan",
+    "NOISSUE": "Tidak ada issue yang terdeteksi (inventory saja)",
+    "INVENTORY": "Entry inventory tanpa temuan keamanan"
+  },
+  "issue_type_codes": {
+    "_comment": "Kode ISSUETYPE yang digunakan di log.",
+    "WEAKPRIM": "Primitive kriptografi lemah",
+    "MISUSE": "Penggunaan kriptografi yang tidak tepat",
+    "HARDCODE": "Nilai kriptografi ter-hardcode",
+    "DEPUSE": "Penggunaan deprecated",
+    "INVENTORY": "Inventarisasi tanpa masalah yang terdeteksi"
+  },
+  "lib_map": {
+    "_comment": "Mapping library kriptografi ke kode LIB untuk sc_scanner.",
+    "python": {
+      "cryptography": "CRYPTOGRAPHY",
+      "Crypto": "PYCRYPTO",
+      "OpenSSL": "OPENSSL",
+      "hashlib": "HASHLIB",
+      "hmac": "HASHLIB",
+      "ssl": "OPENSSL",
+      "nacl": "SODIUM",
+      "pynacl": "SODIUM",
+      "secrets": "STDLIB",
+      "os": "STDLIB",
+      "random": "STDLIB",
+      "jwt": "PYJWT",
+      "paramiko": "PARAMIKO",
+      "pyotp": "PYOTP",
+      "bcrypt": "BCRYPTLIB",
+      "argon2": "ARGON2LIB",
+      "passlib": "PASSLIB"
+    },
+    "javascript": {
+      "crypto": "NODECRYPTO",
+      "crypto-js": "CRYPTOJS",
+      "node-forge": "NODEFORGE",
+      "window.crypto": "WEBCRYPTO",
+      "crypto.subtle": "WEBCRYPTO",
+      "jose": "JOSELIB",
+      "jsonwebtoken": "JWTLIB",
+      "bcrypt": "BCRYPTLIB",
+      "bcryptjs": "BCRYPTLIB"
+    },
+    "java": {
+      "javax.crypto": "JAVACRYPTO",
+      "java.security": "JAVACRYPTO",
+      "org.bouncycastle": "BOUNCYCASTLE",
+      "com.nimbusds": "NIMBUSDS",
+      "io.jsonwebtoken": "JWTLIB"
+    }
+  },
+  "ssh_alg_map": {
+    "_comment": "Format: [alg_code, ST, QR, SEV]. PERLU PENJANGKARAN standar (SP 800-131A, RFC 9142/8332, catatan deprecation OpenSSH) sebelum sidang.",
+    "diffie-hellman-group1-sha1": [
+      "DHGRP1SHA1",
+      "DEP",
+      "QV",
+      "C"
+    ],
+    "diffie-hellman-group14-sha1": [
+      "DHGRP14SHA1",
+      "LEG",
+      "QV",
+      "H"
+    ],
+    "diffie-hellman-group14-sha256": [
+      "DHGRP14",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "diffie-hellman-group16-sha512": [
+      "DHGRP16",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ecdh-sha2-nistp256": [
+      "ECDH256",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ecdh-sha2-nistp384": [
+      "ECDH384",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "curve25519-sha256": [
+      "X25519",
+      "REC",
+      "QV",
+      "M"
+    ],
+    "sntrup761x25519-sha512": [
+      "SNTRUP761X25519",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "ssh-rsa": [
+      "RSASHA1",
+      "DEP",
+      "QV",
+      "C"
+    ],
+    "rsa-sha2-256": [
+      "RSASHA256",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "rsa-sha2-512": [
+      "RSASHA512",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ecdsa-sha2-nistp256": [
+      "ECDSA256",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ssh-ed25519": [
+      "ED25519",
+      "REC",
+      "QV",
+      "M"
+    ],
+    "3des-cbc": [
+      "3DES",
+      "DEP",
+      "QS",
+      "C"
+    ],
+    "aes128-cbc": [
+      "AES128CBC",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "aes256-cbc": [
+      "AES256CBC",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "aes128-ctr": [
+      "AES128CTR",
+      "ACC",
+      "QS",
+      "I"
+    ],
+    "aes256-ctr": [
+      "AES256CTR",
+      "ACC",
+      "QS",
+      "I"
+    ],
+    "aes128-gcm@openssh.com": [
+      "AES128GCM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "aes256-gcm@openssh.com": [
+      "AES256GCM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "chacha20-poly1305@openssh.com": [
+      "CHACHA20",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "hmac-md5": [
+      "HMACMD5",
+      "DEP",
+      "QS",
+      "C"
+    ],
+    "hmac-sha1": [
+      "HMACSHA1",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "hmac-sha2-256": [
+      "HMACSHA256",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "hmac-sha2-512": [
+      "HMACSHA512",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "ssh-dss": [
+      "DSA1024",
+      "DEP",
+      "QV",
+      "C"
+    ],
+    "ecdsa-sha2-nistp384": [
+      "ECDSA384",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ecdsa-sha2-nistp521": [
+      "ECDSA521",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ssh-ed448": [
+      "ED448",
+      "REC",
+      "QV",
+      "M"
+    ],
+    "sk-ssh-ed25519@openssh.com": [
+      "ED25519SK",
+      "REC",
+      "QV",
+      "M"
+    ],
+    "sk-ecdsa-sha2-nistp256@openssh.com": [
+      "ECDSA256SK",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "diffie-hellman-group-exchange-sha1": [
+      "DHGEXSHA1",
+      "DEP",
+      "QV",
+      "H"
+    ],
+    "diffie-hellman-group-exchange-sha256": [
+      "DHGEXSHA256",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "diffie-hellman-group18-sha512": [
+      "DHGRP18",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ecdh-sha2-nistp521": [
+      "ECDH521",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "curve25519-sha256@libssh.org": [
+      "X25519",
+      "REC",
+      "QV",
+      "M"
+    ],
+    "sntrup761x25519-sha512@openssh.com": [
+      "SNTRUP761X25519",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "mlkem768x25519-sha256": [
+      "MLKEM768X25519",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "aes192-ctr": [
+      "AES192CTR",
+      "ACC",
+      "QS",
+      "I"
+    ],
+    "aes192-cbc": [
+      "AES192CBC",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "arcfour": [
+      "RC4",
+      "DEP",
+      "QS",
+      "C"
+    ],
+    "arcfour128": [
+      "RC4",
+      "DEP",
+      "QS",
+      "C"
+    ],
+    "arcfour256": [
+      "RC4",
+      "DEP",
+      "QS",
+      "C"
+    ],
+    "blowfish-cbc": [
+      "BLOWFISH",
+      "DEP",
+      "QS",
+      "C"
+    ],
+    "cast128-cbc": [
+      "CAST128",
+      "DEP",
+      "QS",
+      "C"
+    ],
+    "3des-ctr": [
+      "3DESCTR",
+      "LEG",
+      "QS",
+      "H"
+    ],
+    "none": [
+      "NULL",
+      "DEP",
+      "QS",
+      "C"
+    ],
+    "hmac-sha2-256-etm@openssh.com": [
+      "HMACSHA256ETM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "hmac-sha2-512-etm@openssh.com": [
+      "HMACSHA512ETM",
+      "REC",
+      "QS",
+      "I"
+    ],
+    "hmac-sha1-etm@openssh.com": [
+      "HMACSHA1ETM",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "umac-64@openssh.com": [
+      "UMAC64",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "umac-128@openssh.com": [
+      "UMAC128",
+      "ACC",
+      "QS",
+      "I"
+    ],
+    "umac-64-etm@openssh.com": [
+      "UMAC64ETM",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "umac-128-etm@openssh.com": [
+      "UMAC128ETM",
+      "ACC",
+      "QS",
+      "I"
+    ],
+    "hmac-md5-96": [
+      "HMACMD5",
+      "DEP",
+      "QS",
+      "C"
+    ],
+    "hmac-sha1-96": [
+      "HMACSHA1",
+      "LEG",
+      "QS",
+      "M"
+    ],
+    "hmac-ripemd160": [
+      "HMACRIPEMD160",
+      "LEG",
+      "QS",
+      "M"
+    ]
+  },
+  "python_function_map": {
+    "_comment": "Digunakan oleh sc_scanner_fixed.py — PY_FUNC_ALG_MAP. Format: fn_name → [alg, st, qr, sev, issue, issuetype]",
+    "hashlib": {
+      "md5": [
+        "MD5",
+        "DEP",
+        "QU",
+        "C",
+        "BROKENHASH",
+        "WEAKPRIM"
+      ],
+      "sha1": [
+        "SHA1",
+        "DEP",
+        "QU",
+        "C",
+        "BROKENHASH",
+        "WEAKPRIM"
+      ],
+      "sha224": [
+        "SHA224",
+        "LEG",
+        "QS",
+        "M",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "sha256": [
+        "SHA256",
+        "REC",
+        "QS",
+        "I",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "sha384": [
+        "SHA384",
+        "REC",
+        "QS",
+        "I",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "sha512": [
+        "SHA512",
+        "REC",
+        "QS",
+        "I",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "sha3_256": [
+        "SHA3256",
+        "REC",
+        "QS",
+        "I",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "sha3_512": [
+        "SHA3512",
+        "REC",
+        "QS",
+        "I",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "blake2b": [
+        "BLAKE2",
+        "REC",
+        "QS",
+        "I",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "blake2s": [
+        "BLAKE2",
+        "REC",
+        "QS",
+        "I",
+        "NOISSUE",
+        "INVENTORY"
+      ]
+    },
+    "pycrypto": {
+      "DES.new": [
+        "DES56",
+        "DEP",
+        "QU",
+        "C",
+        "WEAKALG",
+        "WEAKPRIM"
+      ],
+      "DES3.new": [
+        "3DES168",
+        "DEP",
+        "QU",
+        "C",
+        "WEAKALG",
+        "WEAKPRIM"
+      ],
+      "ARC4.new": [
+        "RC4",
+        "DEP",
+        "QU",
+        "C",
+        "WEAKALG",
+        "WEAKPRIM"
+      ],
+      "Blowfish.new": [
+        "BLOWFISH",
+        "DEP",
+        "QU",
+        "H",
+        "WEAKALG",
+        "WEAKPRIM"
+      ],
+      "AES.new": [
+        "AES",
+        "ACC",
+        "QS",
+        "L",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "RSA.generate": [
+        "RSA",
+        "LEG",
+        "QV",
+        "H",
+        "QVALG",
+        "WEAKPRIM"
+      ],
+      "RSA.import_key": [
+        "RSA",
+        "LEG",
+        "QV",
+        "H",
+        "QVALG",
+        "WEAKPRIM"
+      ],
+      "DSA.generate": [
+        "DSA",
+        "DEP",
+        "QV",
+        "C",
+        "WEAKALG",
+        "WEAKPRIM"
+      ],
+      "ECC.generate": [
+        "ECDSA",
+        "ACC",
+        "QV",
+        "M",
+        "QVALG",
+        "WEAKPRIM"
+      ]
+    },
+    "pyca_cryptography": {
+      "generate_private_key": [
+        "UNK",
+        "UNK",
+        "QU",
+        "M",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "rsa.generate_private_key": [
+        "RSA",
+        "LEG",
+        "QV",
+        "H",
+        "QVALG",
+        "WEAKPRIM"
+      ],
+      "ec.generate_private_key": [
+        "ECDSA",
+        "ACC",
+        "QV",
+        "M",
+        "QVALG",
+        "WEAKPRIM"
+      ],
+      "dsa.generate_private_key": [
+        "DSA",
+        "DEP",
+        "QV",
+        "C",
+        "WEAKALG",
+        "WEAKPRIM"
+      ],
+      "Fernet": [
+        "AES128",
+        "ACC",
+        "QS",
+        "L",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "AESGCM": [
+        "AES",
+        "REC",
+        "QS",
+        "I",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "ChaCha20Poly1305": [
+        "CHACHA20",
+        "REC",
+        "QS",
+        "I",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "X25519": [
+        "X25519",
+        "REC",
+        "QV",
+        "M",
+        "QVALG",
+        "WEAKPRIM"
+      ],
+      "X448": [
+        "X448",
+        "REC",
+        "QV",
+        "M",
+        "QVALG",
+        "WEAKPRIM"
+      ]
+    },
+    "stdlib": {
+      "hmac.new": [
+        "HMAC",
+        "ACC",
+        "QS",
+        "L",
+        "NOISSUE",
+        "INVENTORY"
+      ],
+      "random.random": [
+        "WEAKRNG",
+        "DEP",
+        "QU",
+        "H",
+        "WEAKRNG",
+        "MISUSE"
+      ],
+      "random.randint": [
+        "WEAKRNG",
+        "DEP",
+        "QU",
+        "H",
+        "WEAKRNG",
+        "MISUSE"
+      ],
+      "random.choice": [
+        "WEAKRNG",
+        "DEP",
+        "QU",
+        "H",
+        "WEAKRNG",
+        "MISUSE"
+      ],
+      "random.shuffle": [
+        "WEAKRNG",
+        "DEP",
+        "QU",
+        "H",
+        "WEAKRNG",
+        "MISUSE"
+      ]
+    }
+  },
+  "asymmetric_algorithms": {
+    "_comment": "Digunakan oleh sc_scanner_fixed.py — bagian dari ALG_PROFILE",
+    "RSA": [
+      "RSA",
+      "LEG",
+      "QV",
+      "H"
+    ],
+    "DSA": [
+      "DSA",
+      "DEP",
+      "QV",
+      "C"
+    ],
+    "ECDSA": [
+      "ECDSA",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ECDH": [
+      "ECDH",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "DH": [
+      "DH",
+      "LEG",
+      "QV",
+      "H"
+    ],
+    "ED25519": [
+      "ED25519",
+      "REC",
+      "QV",
+      "M"
+    ],
+    "ED448": [
+      "ED448",
+      "REC",
+      "QV",
+      "M"
+    ]
+  },
+  "_ssh_alg_sources": {
+    "_comment": "Jangkar standar untuk setiap token ssh_alg_map. Dibaca manusia (diabaikan kode).",
+    "ssh-dss": "OpenSSH release notes (DSA nonaktif default sejak 7.0/2015, dihapus 2025; 1024-bit+SHA-1, ~80-bit); NIST SP 800-57 Part 1",
+    "ssh-rsa": "RFC 8332 (ssh-rsa memakai SHA-1); OpenSSH 8.8 nonaktif default",
+    "rsa-sha2-256": "RFC 8332",
+    "rsa-sha2-512": "RFC 8332",
+    "ecdsa-sha2-nistp256": "RFC 5656",
+    "ecdsa-sha2-nistp384": "RFC 5656",
+    "ecdsa-sha2-nistp521": "RFC 5656",
+    "ssh-ed25519": "RFC 8709",
+    "ssh-ed448": "RFC 8709",
+    "sk-ssh-ed25519@openssh.com": "OpenSSH 8.2 (FIDO/U2F); RFC 8709",
+    "sk-ecdsa-sha2-nistp256@openssh.com": "OpenSSH 8.2 (FIDO/U2F); RFC 5656",
+    "diffie-hellman-group1-sha1": "RFC 4253; RFC 9142 (SHOULD NOT); OpenSSH legacy (Logjam)",
+    "diffie-hellman-group14-sha1": "RFC 4253; RFC 9142 (SHA-1)",
+    "diffie-hellman-group14-sha256": "RFC 8268; RFC 9142",
+    "diffie-hellman-group16-sha512": "RFC 8268",
+    "diffie-hellman-group18-sha512": "RFC 8268",
+    "diffie-hellman-group-exchange-sha1": "RFC 4419 (SHA-1 HASH); RFC 9142",
+    "diffie-hellman-group-exchange-sha256": "RFC 4419",
+    "ecdh-sha2-nistp256": "RFC 5656",
+    "ecdh-sha2-nistp384": "RFC 5656",
+    "ecdh-sha2-nistp521": "RFC 5656",
+    "curve25519-sha256": "RFC 8731",
+    "curve25519-sha256@libssh.org": "RFC 8731 (alias)",
+    "sntrup761x25519-sha512": "OpenSSH 8.5+ hibrida X25519+NTRU Prime (PQC); draft-ietf-sshm-ntruprime",
+    "sntrup761x25519-sha512@openssh.com": "OpenSSH (nama vendor, sama dgn sntrup761x25519-sha512)",
+    "mlkem768x25519-sha256": "OpenSSH 9.9+ (default 10.0); NIST FIPS 203 (ML-KEM); NIST IR 8547 (PQC)",
+    "3des-cbc": "RFC 4253; NIST SP 800-131A Rev.3 (3DES disallowed)",
+    "3des-ctr": "NIST SP 800-131A Rev.3 (3DES disallowed)",
+    "aes128-cbc": "RFC 4253 (CBC; OpenSSH nonaktif default 7.0)",
+    "aes256-cbc": "RFC 4253 (CBC; OpenSSH nonaktif default 7.0)",
+    "aes192-cbc": "RFC 4253 (CBC; OpenSSH nonaktif default 7.0)",
+    "aes128-ctr": "RFC 4344",
+    "aes192-ctr": "RFC 4344",
+    "aes256-ctr": "RFC 4344",
+    "aes128-gcm@openssh.com": "RFC 5647 (AES-GCM SSH)",
+    "aes256-gcm@openssh.com": "RFC 5647",
+    "chacha20-poly1305@openssh.com": "OpenSSH (chacha20-poly1305); RFC 8439 (ChaCha20-Poly1305)",
+    "arcfour": "RFC 8758 (MUST NOT; HISTORIC)",
+    "arcfour128": "RFC 8758 (HISTORIC)",
+    "arcfour256": "RFC 8758 (HISTORIC)",
+    "blowfish-cbc": "RFC 4253; dihapus OpenSSH 7.6 (blok 64-bit)",
+    "cast128-cbc": "RFC 4253; dihapus OpenSSH 7.6 (blok 64-bit)",
+    "none": "RFC 4253 (tanpa enkripsi)",
+    "hmac-md5": "RFC 6151 (MD5 tidak layak)",
+    "hmac-md5-96": "RFC 6151",
+    "hmac-sha1": "RFC 4253; SHA-1 legacy (NIST SP 800-131A)",
+    "hmac-sha1-96": "RFC 4253; SHA-1 legacy",
+    "hmac-sha2-256": "RFC 6668",
+    "hmac-sha2-512": "RFC 6668",
+    "hmac-sha2-256-etm@openssh.com": "OpenSSH Encrypt-then-MAC; RFC 6668",
+    "hmac-sha2-512-etm@openssh.com": "OpenSSH Encrypt-then-MAC; RFC 6668",
+    "hmac-sha1-etm@openssh.com": "OpenSSH EtM; SHA-1 legacy",
+    "umac-64@openssh.com": "RFC 4418 (UMAC); tag 64-bit (lebih lemah)",
+    "umac-128@openssh.com": "RFC 4418 (UMAC)",
+    "umac-64-etm@openssh.com": "RFC 4418; OpenSSH EtM",
+    "umac-128-etm@openssh.com": "RFC 4418; OpenSSH EtM",
+    "hmac-ripemd160": "OpenSSH legacy (RIPEMD-160)"
+  }
+}

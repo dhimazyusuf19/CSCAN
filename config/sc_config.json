@@ -1,0 +1,6 @@
+{
+  "scan_paths": ["C:\\cscan\\corpus"],
+  "exclude_dirs": [],
+  "exclude_files": [],
+  "lang_filter": null
+}

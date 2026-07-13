@@ -1,0 +1,7 @@
+{
+  "domains": [
+    { "domain": "192.168.102.237", "port": 8444, "category": "internal" },
+    { "domain": "192.168.102.237", "port": 8443, "category": "internal" }
+  ],
+  "exclude_domains": []
+}
