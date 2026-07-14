@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "2.2.0-sc-unified",
+    "version": "2.2.1-sc-unified",
     "description": "Kamus klasifikasi kriptografi tunggal CSCAN (gabungan crypto_dictionary + cscan_dictionary).",
     "consolidation_note": "Digabung aditif: entri unik di-union; pada tumpang-tindih nilai cscan dipertahankan (nol regresi).",
     "sources_asserted": "Glosarium Kriptografi CSCAN — digunakan oleh tr_scanner_active.py, ep_scanner.py, sc_scanner_fixed.py",
@@ -14,6 +14,37 @@
     "resolution_log": [
       "2.2.0: _pending_keylength_conflict dihapus. Skema 'crypto_version' dibuang karena entri RSA recommended_above=7680 melanggar kebijakan ST (REC hanya untuk target PQC). keylength_thresholds (band-based) dan alg_map (diskrit) dikonfirmasi konsisten satu sama lain untuk RSA/EC/DH dan dijadikan sumber tunggal. sc_scanner_fixed.py direfaktor agar membaca keylength_thresholds dari kamus ini, bukan hardcode.",
       "2.2.0: SEV EC-192/ECDH-192 (H->C), EC-224/ECDH-224 (M->H), BLOWFISH (H->C) dikoreksi agar konsisten dengan derive_sev() di cscan_classify.py (diverifikasi via test_sev_consistency.py yang diperbaiki). Lihat catatan RC2/RC5/ECB/AESECB untuk item yang masih perlu keputusan peneliti (bukan bug, tapi pilihan kebijakan)."
+    ],
+    "prev_version": "2.2.0-sc-unified",
+    "changelog_2_2_1": [
+      "Kebijakan ST dieksplisitkan: REC eksklusif untuk primitif PQC/hybrid-PQC (FIPS 203/204/205; sntrup761x25519, mlkem768x25519). Algoritma aman KLASIK (AES-GCM, ChaCha20(-Poly1305), SHA-256/384/512, HMAC-SHA2, mode GCM, suite TLS AES-GCM/ChaCha20) direklasifikasi REC -> ACC.",
+      "SEV algoritma aman I -> L mengikuti pasangan ACC<->L yang sudah berlaku (AES128, CTR, CBC, PBKDF2) dan rubrik Tabel 3.4; I (informational) kini eksklusif untuk REC (PQC).",
+      "Normalisasi: entri ssh_alg_map ACC yang masih ber-SEV I (aes128/192/256-ctr) diubah ke L.",
+      "DIFF: symmetric_map.AESGCM: ['AESGCM', 'REC', 'QS', 'I'] -> ['AESGCM', 'ACC', 'QS', 'L']",
+      "DIFF: symmetric_map.CHACHA20: ['CHACHA20', 'REC', 'QS', 'I'] -> ['CHACHA20', 'ACC', 'QS', 'L']",
+      "DIFF: symmetric_map.CHACHA20POLY1305: ['CHACHA20POLY1305', 'REC', 'QS', 'I'] -> ['CHACHA20POLY1305', 'ACC', 'QS', 'L']",
+      "DIFF: hash_map.sha256: ['SHA256', 'REC', 'QS', 'I'] -> ['SHA256', 'ACC', 'QS', 'L']",
+      "DIFF: hash_map.sha384: ['SHA384', 'REC', 'QS', 'I'] -> ['SHA384', 'ACC', 'QS', 'L']",
+      "DIFF: hash_map.sha512: ['SHA512', 'REC', 'QS', 'I'] -> ['SHA512', 'ACC', 'QS', 'L']",
+      "DIFF: hmac_map.HMACSHA256: ['HMACSHA256', 'REC', 'QS', 'I'] -> ['HMACSHA256', 'ACC', 'QS', 'L']",
+      "DIFF: hmac_map.HMACSHA384: ['HMACSHA384', 'REC', 'QS', 'I'] -> ['HMACSHA384', 'ACC', 'QS', 'L']",
+      "DIFF: hmac_map.HMACSHA512: ['HMACSHA512', 'REC', 'QS', 'I'] -> ['HMACSHA512', 'ACC', 'QS', 'L']",
+      "DIFF: mode_map.GCM: ['GCM', 'REC', 'QS', 'I'] -> ['GCM', 'ACC', 'QS', 'L']",
+      "DIFF: cipher_map.AES_128_GCM: ['AES128GCM', 'REC', 'I'] -> ['AES128GCM', 'ACC', 'L']",
+      "DIFF: cipher_map.AES_256_GCM: ['AES256GCM', 'REC', 'I'] -> ['AES256GCM', 'ACC', 'L']",
+      "DIFF: cipher_map.CHACHA20_POLY1305: ['CHACHA20', 'REC', 'I'] -> ['CHACHA20', 'ACC', 'L']",
+      "DIFF: ssh_alg_map.chacha20-poly1305@openssh.com: ['CHACHA20', 'REC', 'QS', 'I'] -> ['CHACHA20', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.aes256-gcm@openssh.com: ['AES256GCM', 'REC', 'QS', 'I'] -> ['AES256GCM', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.aes128-gcm@openssh.com: ['AES128GCM', 'REC', 'QS', 'I'] -> ['AES128GCM', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.hmac-sha2-256: ['HMACSHA256', 'REC', 'QS', 'I'] -> ['HMACSHA256', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.hmac-sha2-512: ['HMACSHA512', 'REC', 'QS', 'I'] -> ['HMACSHA512', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.hmac-sha2-256-etm@openssh.com: ['HMACSHA256ETM', 'REC', 'QS', 'I'] -> ['HMACSHA256ETM', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.hmac-sha2-512-etm@openssh.com: ['HMACSHA512ETM', 'REC', 'QS', 'I'] -> ['HMACSHA512ETM', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.aes128-ctr: ['AES128CTR', 'ACC', 'QS', 'I'] -> ['AES128CTR', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.aes256-ctr: ['AES256CTR', 'ACC', 'QS', 'I'] -> ['AES256CTR', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.aes192-ctr: ['AES192CTR', 'ACC', 'QS', 'I'] -> ['AES192CTR', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.umac-128@openssh.com: ['UMAC128', 'ACC', 'QS', 'I'] -> ['UMAC128', 'ACC', 'QS', 'L']",
+      "DIFF: ssh_alg_map.umac-128-etm@openssh.com: ['UMAC128ETM', 'ACC', 'QS', 'I'] -> ['UMAC128ETM', 'ACC', 'QS', 'L']"
     ]
   },
   "severity_order": {
@@ -285,21 +316,21 @@
     ],
     "sha256": [
       "SHA256",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "sha384": [
       "SHA384",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "sha512": [
       "SHA512",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "sha512_224": [
       "SHA512_224",
@@ -438,21 +469,21 @@
     ],
     "CHACHA20": [
       "CHACHA20",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "CHACHA20POLY1305": [
       "CHACHA20POLY1305",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "AESGCM": [
       "AESGCM",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "AESCCM": [
       "AESCCM",
@@ -519,9 +550,9 @@
     ],
     "GCM": [
       "GCM",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "CCM": [
       "CCM",
@@ -590,13 +621,13 @@
     "_comment": "Format: [cs_code, ST, SEV]. Substring match terhadap nama cipher suite (uppercase). Referensi: IANA TLS Registry + NIST SP 800-52 Rev 2.",
     "AES_128_GCM": [
       "AES128GCM",
-      "REC",
-      "I"
+      "ACC",
+      "L"
     ],
     "AES_256_GCM": [
       "AES256GCM",
-      "REC",
-      "I"
+      "ACC",
+      "L"
     ],
     "AES_128_CCM": [
       "AES128CCM",
@@ -630,8 +661,8 @@
     ],
     "CHACHA20_POLY1305": [
       "CHACHA20",
-      "REC",
-      "I"
+      "ACC",
+      "L"
     ],
     "3DES_EDE_CBC": [
       "3DES",
@@ -802,21 +833,21 @@
     ],
     "HMACSHA256": [
       "HMACSHA256",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "HMACSHA384": [
       "HMACSHA384",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "HMACSHA512": [
       "HMACSHA512",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "HMACSHA3": [
       "HMACSHA3",
@@ -1391,31 +1422,31 @@
       "AES128CTR",
       "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "aes256-ctr": [
       "AES256CTR",
       "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "aes128-gcm@openssh.com": [
       "AES128GCM",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "aes256-gcm@openssh.com": [
       "AES256GCM",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "chacha20-poly1305@openssh.com": [
       "CHACHA20",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "hmac-md5": [
       "HMACMD5",
@@ -1431,15 +1462,15 @@
     ],
     "hmac-sha2-256": [
       "HMACSHA256",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "hmac-sha2-512": [
       "HMACSHA512",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "ssh-dss": [
       "DSA1024",
@@ -1523,7 +1554,7 @@
       "AES192CTR",
       "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "aes192-cbc": [
       "AES192CBC",
@@ -1575,15 +1606,15 @@
     ],
     "hmac-sha2-256-etm@openssh.com": [
       "HMACSHA256ETM",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "hmac-sha2-512-etm@openssh.com": [
       "HMACSHA512ETM",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "hmac-sha1-etm@openssh.com": [
       "HMACSHA1ETM",
@@ -1601,7 +1632,7 @@
       "UMAC128",
       "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "umac-64-etm@openssh.com": [
       "UMAC64ETM",
@@ -1613,7 +1644,7 @@
       "UMAC128ETM",
       "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "hmac-md5-96": [
       "HMACMD5",

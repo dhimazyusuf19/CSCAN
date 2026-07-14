@@ -835,6 +835,21 @@ CONFIG_FILENAMES = {
     "ssh_config":  "SSHCFG",
 }
 
+# Direktori drop-in modern OpenSSH (Include bawaan distro):
+# /etc/ssh/sshd_config.d/*.conf dan /etc/ssh/ssh_config.d/*.conf
+_SSH_DROPIN_DIRS = ("sshd_config.d", "ssh_config.d")
+
+def resolve_config_ft(filename, dirpath):
+    """[PRIORITAS #1] Resolusi tipe file konfigurasi: nama persis
+    (sshd_config/ssh_config) ATAU file *.conf di dalam direktori drop-in
+    sshd_config.d / ssh_config.d."""
+    if filename in CONFIG_FILENAMES:
+        return CONFIG_FILENAMES[filename]
+    if (os.path.basename(dirpath).lower() in _SSH_DROPIN_DIRS
+            and filename.lower().endswith(".conf")):
+        return "SSHCFG"
+    return None
+
 
 _SSH_DIRECTIVES = ("ciphers", "macs", "kexalgorithms", "hostkeyalgorithms",
                    "pubkeyacceptedalgorithms", "hostbasedacceptedalgorithms")
@@ -1003,8 +1018,8 @@ def scan(root_paths):
                 ft = None
                 if ext in TARGET_EXTENSIONS:
                     ft = TARGET_EXTENSIONS[ext]                       # (a) ekstensi
-                elif filename in CONFIG_FILENAMES:
-                    ft = CONFIG_FILENAMES[filename]                   # (b) nama config
+                elif resolve_config_ft(filename, dirpath) is not None:
+                    ft = resolve_config_ft(filename, dirpath)         # (b) nama config / drop-in .d
                 elif not ext and in_high_prob_dir(dirpath):
                     # (c) file tanpa ekstensi di direktori berprobabilitas tinggi
                     try:

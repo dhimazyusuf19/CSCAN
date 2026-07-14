@@ -298,6 +298,15 @@ def handle_ep(f, components):
     st, qr, sev = f.get("ST", "UNK"), f.get("QR", "QU"), f.get("SEV", "M")
     if alg in ("UNK", "NODATA", ""):
         return
+    # [PERBAIKAN] Properti klasifikasi juga dibawa ke komponen non-algoritma
+    # (certificate/key/protocol). Sebelumnya hanya komponen algorithm yang
+    # memuat cscan:st/qr/sev, sehingga evaluasi & rule Wazuh tidak bisa
+    # membaca klasifikasi dari komponen lain.
+    cls_props = [
+        {"name": "cscan:st", "value": st},
+        {"name": "cscan:qr", "value": qr},
+        {"name": "cscan:sev", "value": sev},
+    ]
     props = common_props(f) + [
         {"name": "cscan:source_path", "value": f.get("FP", "NODATA")},
         {"name": "cscan:file_type", "value": f.get("FT", "NODATA")},
@@ -307,7 +316,11 @@ def handle_ep(f, components):
     components[ref] = comp
 
     iss, sub, exp = f.get("ISS", "NODATA"), f.get("SUB", "NODATA"), f.get("EXP", "NODATA")
-    if iss != "NODATA" or sub != "NODATA":
+    # [PERBAIKAN] Komponen certificate hanya bila ADA issuer (ISS).
+    # Temuan SSHCFG mengisi SUB dengan nama direktif (CIPHERS/MACS/
+    # KEXALGORITHMS/...) tanpa ISS -- itu BUKAN sertifikat; sebelumnya
+    # setiap direktif SSH menghasilkan komponen certificate palsu.
+    if iss != "NODATA":
         # `ref` = bom-ref komponen algoritma (ALG/KL milik EP). EP tidak
         # memisahkan entitas "kunci publik sertifikat" dari entitas
         # "algoritma", jadi ref algoritma dipakai langsung sbg
@@ -315,7 +328,7 @@ def handle_ep(f, components):
         # (yang punya komponen key terpisah), cukup untuk level skripsi
         # tapi didokumentasikan sbg penyederhanaan, bukan disamarkan.
         fpr = f.get("FPR", "NODATA")
-        cref, ccomp = make_certificate_component(sub, iss, exp, fpr, ref, props)
+        cref, ccomp = make_certificate_component(sub, iss, exp, fpr, ref, props + cls_props)
         components[cref] = ccomp
 
 
@@ -323,6 +336,15 @@ def handle_tr(f, components):
     alg = f.get("ALG", "UNK")
     kl = f.get("KL", "NODATA")
     st, qr, sev = f.get("ST", "UNK"), f.get("QR", "QU"), f.get("SEV", "M")
+    # [PERBAIKAN] Properti klasifikasi juga dibawa ke komponen non-algoritma
+    # (certificate/key/protocol). Sebelumnya hanya komponen algorithm yang
+    # memuat cscan:st/qr/sev, sehingga evaluasi & rule Wazuh tidak bisa
+    # membaca klasifikasi dari komponen lain.
+    cls_props = [
+        {"name": "cscan:st", "value": st},
+        {"name": "cscan:qr", "value": qr},
+        {"name": "cscan:sev", "value": sev},
+    ]
     props = common_props(f) + [
         {"name": "cscan:domain", "value": f.get("DOM", "NODATA")},
         {"name": "cscan:ip", "value": f.get("IP", "NODATA")},
@@ -333,7 +355,7 @@ def handle_tr(f, components):
         aref, acomp = make_algorithm_component(alg, family, kl, st, qr, sev, props)
         components[aref] = acomp
         fpr = f.get("FPR", "NODATA")
-        kref, kcomp = make_key_component(aref, family, kl, fpr, props)
+        kref, kcomp = make_key_component(aref, family, kl, fpr, props + cls_props)
         components[kref] = kcomp
         key_ref = kref
 
@@ -341,14 +363,14 @@ def handle_tr(f, components):
     cert_ref = None
     if iss != "NODATA" or sub != "NODATA":
         fpr = f.get("FPR", "NODATA")
-        cref, ccomp = make_certificate_component(sub, iss, exp, fpr, key_ref, props)
+        cref, ccomp = make_certificate_component(sub, iss, exp, fpr, key_ref, props + cls_props)
         components[cref] = ccomp
         cert_ref = cref
 
     ver, cs = f.get("VER", "NODATA"), f.get("CS", "NODATA")
     if ver != "NODATA":
         cipher_refs = [key_ref] if key_ref else []
-        pref, pcomp = make_protocol_component(ver, cs, cipher_refs, cert_ref, props)
+        pref, pcomp = make_protocol_component(ver, cs, cipher_refs, cert_ref, props + cls_props)
         components[pref] = pcomp
 
 

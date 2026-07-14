@@ -315,6 +315,85 @@ WEAK_ALG_PATTERNS = [
      "RSA2048", "WEAKPAD", "MISUSE", "LEG", "QV", "H"),
 ]
 
+# =====================================================================
+# [PRIORITAS #2] SAFE ALGORITHM PATTERNS — JS/TS/JAVA (inventaris)
+# ST/QR/SEV TIDAK di-hardcode: diambil dari kamus via lookup_profile()
+# saat scan berjalan (konsisten dengan prinsip kamus-tunggal).
+# Format: (regex, seksi_kamus, fungsi_kunci(match), butuh_konteks_call)
+# =====================================================================
+SAFE_ALG_PATTERNS = [
+    # --- Node.js crypto (JS/TS) ---
+    (re.compile(r'createHash\(\s*["\'](sha256|sha384|sha512)["\']', re.IGNORECASE),
+     "hash_map", lambda m: m.group(1).lower(), False),
+    (re.compile(r'createHmac\(\s*["\']sha(256|384|512)["\']', re.IGNORECASE),
+     "hmac_map", lambda m: "HMACSHA" + m.group(1), False),
+    (re.compile(r'create(?:De)?Cipheriv\(\s*["\']aes-(?:128|192|256)-gcm["\']', re.IGNORECASE),
+     "symmetric_map", lambda m: "AESGCM", False),
+    (re.compile(r'create(?:De)?Cipheriv\(\s*["\']chacha20-poly1305["\']', re.IGNORECASE),
+     "symmetric_map", lambda m: "CHACHA20POLY1305", False),
+    (re.compile(r'create(?:De)?Cipheriv\(\s*["\']aes-(?:128|192|256)-(?:cbc|ctr)["\']', re.IGNORECASE),
+     "symmetric_map", lambda m: "AESCBC" if "cbc" in m.group(0).lower() else "AESCTR", False),
+    # --- WebCrypto / SubtleCrypto (JS/TS) — butuh konteks pemanggilan ---
+    (re.compile(r'["\']SHA-(256|384|512)["\']'),
+     "hash_map", lambda m: "sha" + m.group(1), True),
+    (re.compile(r'["\']AES-GCM["\']'),
+     "symmetric_map", lambda m: "AESGCM", True),
+    (re.compile(r'["\']ChaCha20-Poly1305["\']'),
+     "symmetric_map", lambda m: "CHACHA20POLY1305", True),
+    # --- Java JCA/JCE ---
+    (re.compile(r'MessageDigest\.getInstance\(\s*["\']SHA-(256|384|512)["\']'),
+     "hash_map", lambda m: "sha" + m.group(1), False),
+    (re.compile(r'Mac\.getInstance\(\s*["\']HmacSHA(256|384|512)["\']'),
+     "hmac_map", lambda m: "HMACSHA" + m.group(1), False),
+    (re.compile(r'Cipher\.getInstance\(\s*["\']AES/GCM', re.IGNORECASE),
+     "symmetric_map", lambda m: "AESGCM", False),
+    (re.compile(r'Cipher\.getInstance\(\s*["\']ChaCha20-Poly1305', re.IGNORECASE),
+     "symmetric_map", lambda m: "CHACHA20POLY1305", False),
+]
+
+# Token konteks pemanggilan API kripto — dipakai (a) pola SAFE generik
+# berbasis string (WebCrypto) dan (b) penekan false-positive string literal.
+_CRYPTO_CALL_TOKENS = (
+    "createhash(", "createhmac(", "createcipheriv(", "createdecipheriv(",
+    "getinstance(", "hashlib.", "subtle.", "messagedigest", "webcrypto",
+    "digest(", "deriveKey".lower(), "importkey", "generatekey(",
+)
+
+def _has_crypto_call_context(line):
+    low = line.lower()
+    return any(tok in low for tok in _CRYPTO_CALL_TOKENS)
+
+def _string_literal_spans(line):
+    """Span (start, end) interior string literal pada satu baris ('' "" ``)."""
+    spans, quote, start, i = [], None, 0, 0
+    while i < len(line):
+        ch = line[i]
+        if quote is None:
+            if ch in ("'", '"', '`'):
+                quote, start = ch, i
+        else:
+            if ch == "\\":
+                i += 1
+            elif ch == quote:
+                spans.append((start, i + 1))
+                quote = None
+        i += 1
+    if quote is not None:
+        spans.append((start, len(line)))
+    return spans
+
+def _is_string_literal_mention(line, match):
+    """[PRIORITAS #3] True bila match sepenuhnya berada di dalam string literal
+    DAN baris tidak memuat konteks pemanggilan API kripto — pola khas
+    deny-list / konfigurasi kebijakan / pesan log, bukan penggunaan nyata
+    (mis. DENY = ["md5", "sha1"]). Sebutan dalam string yang menjadi argumen
+    API kripto (crypto.createHash('md5')) TETAP dilaporkan."""
+    s, e = match.start(), match.end()
+    for a, b in _string_literal_spans(line):
+        if a <= s and e <= b:
+            return not _has_crypto_call_context(line)
+    return False
+
 # Key length patterns untuk RSA/AES
 KEYLENGTH_PATTERNS = [
     # RSA key generation
@@ -747,9 +826,14 @@ def regex_scan_file(filepath, lang):
 
             # 2. Weak algorithms
             for pattern, alg, issue_raw, issuetype, st, qr, sev in WEAK_ALG_PATTERNS:
-                if pattern.search(line):
+                fn_match = pattern.search(line)
+                if fn_match:
+                    # [PRIORITAS #3] Lewati sebutan algoritma di dalam string
+                    # literal tanpa konteks pemanggilan API kripto (deny-list,
+                    # kebijakan, pesan log) -- bukan penggunaan kriptografi.
+                    if _is_string_literal_mention(line, fn_match):
+                        continue
                     issues = issue_raw.split(",") if "," in issue_raw else [issue_raw]
-                    fn_match = pattern.search(line)
                     fn_str = fn_match.group(0)[:40] if fn_match else "NODATA"
                     findings.append(Finding(
                         fp=filepath, lang=lang, lib=lib,
@@ -793,6 +877,28 @@ def regex_scan_file(filepath, lang):
                             ))
                     except (IndexError, ValueError):
                         pass
+
+            # 5. [PRIORITAS #2] Algoritma AMAN (inventaris) -- JS/TS/JAVA.
+            #    Python sudah ditangani AST analyzer; regex hanya untuk bahasa
+            #    yang belum punya analyzer khusus. ST/QR/SEV diambil dari kamus.
+            if lang in ("JS", "TS", "JAVA"):
+                for pattern, section, key_fn, needs_ctx in SAFE_ALG_PATTERNS:
+                    m = pattern.search(line)
+                    if not m:
+                        continue
+                    if needs_ctx and not _has_crypto_call_context(line):
+                        continue
+                    alg_code, p_st, p_qr, p_sev = lookup_profile(section, key_fn(m))
+                    if p_st == "UNK":
+                        continue
+                    findings.append(Finding(
+                        fp=filepath, lang=lang, lib=lib,
+                        fn=sanitize(m.group(0)[:40], 40),
+                        alg=alg_code, kl="NODATA",
+                        issues=[], issuetype="INVENTORY",
+                        line_no=line_no,
+                        st=p_st, qr=p_qr, sev=p_sev
+                    ))
 
     except Exception:
         pass
