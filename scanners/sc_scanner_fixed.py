@@ -860,12 +860,25 @@ def inventory_scan_file(filepath, lang):
 # =====================================================================
 def deduplicate(findings):
     """
-    Hapus duplikat finding yang sama persis (file + line + issue).
-    Pertahankan yang paling parah kalau ada konflik.
+    Hapus duplikat finding yang BENAR-BENAR identik: file + baris +
+    algoritma + konteks pencocokan (fn). Pertahankan yang paling parah
+    kalau ada konflik severitas pada kunci yang sama.
+
+    [PERBAIKAN BUG] Kunci LAMA (file, line, issue_type) SALAH: dua
+    algoritma BERBEDA pada baris yang sama dengan issue_type yang sama
+    akan saling menimpa dan salah satunya HILANG DIAM-DIAM. Contoh nyata
+    yang terbukti pada korpus testbed:
+      - MD5 vs SHA1 (keduanya berlabel issue "BROKENHASH") pada baris
+        yang sama -> SHA1 hilang, hanya MD5 yang tersisa.
+      - DES vs RC4 (keduanya berlabel issue "WEAKALG") pada baris yang
+        sama -> RC4 hilang, hanya DES56 yang tersisa.
+    Kunci baru memakai nama ALGORITMA (f.alg) sebagai pembeda utama,
+    bukan kategori issue-nya, sehingga dua algoritma berbeda pada baris
+    yang sama tidak lagi dianggap "duplikat".
     """
     seen = {}
     for f in findings:
-        key = (f.fp, f.line_no, ",".join(sorted(f.issues)))
+        key = (f.fp, f.line_no, f.alg, f.fn)
         if key not in seen:
             seen[key] = f
         else:

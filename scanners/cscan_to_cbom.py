@@ -117,10 +117,30 @@ def parse_line(line):
 _BAD_SIZE_VALUES = {"NODATA", "UNK", "None", None, ""}
 
 
-def bomref_algorithm(alg_name, size=None):
+def bomref_algorithm(alg_name, size=None, disambiguator=None):
+    """
+    [PERBAIKAN BUG] Sebelumnya bom-ref HANYA dari (alg_name, size), tanpa
+    lokasi. Akibatnya dua TEMUAN BERBEDA (file/baris/modul berbeda) yang
+    kebetulan punya algoritma+ukuran yang SAMA akan memakai bom-ref yang
+    SAMA -> di `components` (dict biasa, keyed by ref) salah satu MENIMPA
+    yang lain, dan yang tertimpa HILANG TOTAL dari CBOM tanpa jejak/log.
+    Terbukti lewat pengujian terisolasi: 3 temuan SHA256 di 3 file
+    berbeda -> hanya 1 komponen tersisa di CBOM.
+
+    `disambiguator` (modul:lokasi:baris) membuat bom-ref unik PER INSTANS
+    fisik aset, sesuai tujuan inventarisasi BAB III/IV (bukan sekadar
+    "algoritma apa saja yang ada", tapi "di mana saja algoritma itu ada").
+    Ini TIDAK mengganggu korelasi lintas-lapis EP<->TR, karena korelasi
+    itu memakai SPKI fingerprint pada bomref_certificate/bomref_key,
+    bukan bom-ref algoritma ini.
+    """
     if size not in _BAD_SIZE_VALUES and str(size) not in _BAD_SIZE_VALUES:
-        return f"crypto/algorithm/{alg_name}@{size}"
-    return f"crypto/algorithm/{alg_name}"
+        base = f"crypto/algorithm/{alg_name}@{size}"
+    else:
+        base = f"crypto/algorithm/{alg_name}"
+    if disambiguator and disambiguator not in ("NODATA:NODATA:NODATA", "::"):
+        return f"{base}#{disambiguator}"
+    return base
 
 
 def bomref_certificate(fpr, subject):
@@ -154,7 +174,12 @@ def make_algorithm_component(alg_name, family, size, st, qr, sev, extra_props):
     if bits is not None:
         algo_props["classicalSecurityLevel"] = bits
 
-    bom_ref = bomref_algorithm(alg_name, size)
+    # Disambiguator lokasi -- lihat catatan [PERBAIKAN BUG] di bomref_algorithm().
+    _p = {p["name"]: p["value"] for p in extra_props}
+    _loc = _p.get("cscan:source_path") or _p.get("cscan:domain") or "NODATA"
+    _line = _p.get("cscan:line", "NODATA")
+    _mod = _p.get("cscan:module", "NODATA")
+    bom_ref = bomref_algorithm(alg_name, size, disambiguator=f"{_mod}:{_loc}:{_line}")
     props = [
         {"name": "cscan:st", "value": st},
         {"name": "cscan:qr", "value": qr},
