@@ -166,9 +166,17 @@ def alg_matches(manifest_alg, finding_name):
     return a == b or a in b or b in a
 
 
-def match_positive(entry, findings, line_tolerance):
-    """Cari finding yang cocok utk satu baris ground-truth positif."""
+def match_positive(entry, findings, line_tolerance, used_ids=None):
+    """Cari finding yang cocok utk satu baris ground-truth positif.
+
+    [PERBAIKAN] Pencocokan kini 1-ke-1: finding yang sudah dipasangkan ke
+    baris ground-truth lain (used_ids) tidak dipakai lagi. Tanpa ini, SATU
+    finding dapat memuaskan BANYAK baris manifest sekaligus (inflasi TP)
+    sementara finding kembarnya tetap terhitung false positive.
+    """
     for f in findings:
+        if used_ids and id(f) in used_ids:
+            continue
         if not alg_matches(entry["true_alg"], f["name"]):
             continue
         if entry.get("file") and entry["file"] not in ("", "TEMPLATE_REPLACE"):
@@ -189,14 +197,16 @@ def score(manifest_path, cbom_path, line_tolerance, module=None):
     findings = load_cbom_findings(cbom_path, module=module)
 
     tp, fn = [], []
+    used_ids = set()
     for entry in positives:
-        match = match_positive(entry, findings, line_tolerance)
+        match = match_positive(entry, findings, line_tolerance, used_ids)
         if match:
             tp.append((entry, match))
+            used_ids.add(id(match))
         else:
             fn.append(entry)
 
-    matched_finding_ids = {id(m) for _, m in tp}
+    matched_finding_ids = used_ids
     fp_general = [f for f in findings if id(f) not in matched_finding_ids]
 
     fp_on_negative = []
