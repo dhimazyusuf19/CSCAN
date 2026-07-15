@@ -332,6 +332,18 @@ def handle_ep(f, components):
         components[cref] = ccomp
 
 
+# [FP-FIX] Klasifikasi komponen protocol menurut VERSInya (NIST SP 800-52r2).
+# QR=QS utk TLS1.3: negosiasi versi bukan materi rentan-kuantum; kerentanan
+# kuantum melekat pada sertifikat/kunci yang dinilai di komponen lain.
+_VER_CLS = {
+    "TLS13": ("ACC", "QS", "I"),
+    "TLS12": ("ACC", "QV", "M"),
+    "TLS11": ("DEP", "QV", "C"),
+    "TLS10": ("DEP", "QV", "C"),
+    "SSL3":  ("DEP", "QV", "C"),
+    "SSL2":  ("DEP", "QV", "C"),
+}
+
 def handle_tr(f, components):
     alg = f.get("ALG", "UNK")
     kl = f.get("KL", "NODATA")
@@ -370,7 +382,13 @@ def handle_tr(f, components):
     ver, cs = f.get("VER", "NODATA"), f.get("CS", "NODATA")
     if ver != "NODATA":
         cipher_refs = [key_ref] if key_ref else []
-        pref, pcomp = make_protocol_component(ver, cs, cipher_refs, cert_ref, props + cls_props)
+        v_st, v_qr, v_sev = _VER_CLS.get(ver, (st, qr, sev))
+        ver_cls_props = [
+            {"name": "cscan:st", "value": v_st},
+            {"name": "cscan:qr", "value": v_qr},
+            {"name": "cscan:sev", "value": v_sev},
+        ]
+        pref, pcomp = make_protocol_component(ver, cs, cipher_refs, cert_ref, props + ver_cls_props)
         components[pref] = pcomp
 
 

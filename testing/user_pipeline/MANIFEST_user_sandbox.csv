@@ -1,0 +1,70 @@
+id,file,line,lang,entry_type,true_alg,true_st,true_qr,true_sev,standard_ref,notes
+EP-S01,/opt/cscan-assets/safe/ep/rsa3072.key,,NA,privkey,RSA-3072,ACC,QV,M,SP 800-57r5 Tbl2 (128-bit); SP 800-131A Rev2 (acceptable); Tabel 3.4,Klasik kuat -> maksimum ACC per Tabel 3.4
+EP-S02,/opt/cscan-assets/safe/ep/rsa3072.crt,,NA,cert,RSA-3072,ACC,QV,M,SP 800-57r5; SP 800-131A Rev2,Sertifikat self-signed SHA-256; SPKI dipakai korelasi ke TR:8443
+EP-S03,/opt/cscan-assets/safe/ep/rsa4096.key,,NA,privkey,RSA-4096,ACC,QV,M,SP 800-57r5 Tbl2; SP 800-131A Rev2,
+EP-S04,/opt/cscan-assets/safe/ep/ecdsa_p256.key,,NA,privkey,ECDSA-256,ACC,QV,M,FIPS 186-5; SP 800-57r5 (128-bit),
+EP-S05,/opt/cscan-assets/safe/ep/ecdsa_p256.crt,,NA,cert,ECDSA-256,ACC,QV,M,FIPS 186-5,SPKI dipakai korelasi ke TR:8444
+EP-S06,/opt/cscan-assets/safe/ep/ecdsa_p384.crt,,NA,cert,ECDSA-384,ACC,QV,M,FIPS 186-5; SP 800-57r5 (192-bit),
+EP-S07,/opt/cscan-assets/safe/ep/ed25519.key,,NA,privkey,ED25519,ACC,QV,M,FIPS 186-5 (EdDSA); IR 8547 (QV),SISTEM DIPERKIRAKAN KELUARKAN REC -> mengukur bug REC (lihat Blocker B-2)
+EP-S08,/opt/cscan-assets/safe/ep/ed25519.crt,,NA,cert,ED25519,ACC,QV,M,FIPS 186-5; IR 8547,SPKI dipakai korelasi ke TR:8445
+EP-S09,/opt/cscan-assets/safe/ep/bundle_rsa3072.p12,,NA,pfx,RSA-3072,ACC,QV,M,SP 800-57r5,Password: cscan
+EP-S10,/opt/cscan-assets/safe/ep/expired_ecdsa_p256.crt,,NA,cert,ECDSA-256,ACC,QV,M,FIPS 186-5,JEBAKAN: algoritma kuat tetapi kedaluwarsa; ST/QR tidak boleh turun karena expiry
+EP-S11,/home/josh1/.ssh/id_ed25519,,NA,privkey,ED25519,ACC,QV,M,FIPS 186-5; IR 8547,Tanpa ekstensi (format OPENSSH) -> menguji sniff_filetype; ganti USER sesuai akun
+EP-S12,/etc/ssh/ssh_host_ed25519_key.pub,,NA,pubkey,ED25519,ACC,QV,M,FIPS 186-5,
+EP-S13,/etc/ssh/sshd_config,,NA,sshcfg,SNTRUP761X25519,REC,QS,I,IR 8547; FIPS 203 (hibrida ML-KEM belum tersedia di OpenSSH 9.6),Satu-satunya aset QS asli pada simpul ini; REC sah karena target PQC
+EP-S14,/etc/ssh/sshd_config,,NA,sshcfg,X25519,ACC,QV,M,IR 8547 (ECDH rentan Shor); Tabel 3.4,Token curve25519-sha256; SISTEM DIPERKIRAKAN REC
+EP-S15,/etc/ssh/sshd_config,,NA,sshcfg,ED25519,ACC,QV,M,FIPS 186-5; IR 8547,Token ssh-ed25519 (HostKeyAlgorithms); SISTEM DIPERKIRAKAN REC
+EP-S16,/etc/ssh/sshd_config,,NA,sshcfg,RSASHA512,ACC,QV,M,SP 800-131A Rev2,Token rsa-sha2-512
+EP-S17,/etc/ssh/sshd_config,,NA,sshcfg,AES256GCM,ACC,QS,L,SP 800-38D; SP 800-131A Rev2; Tabel 3.4,SISTEM DIPERKIRAKAN REC/I
+EP-S18,/etc/ssh/sshd_config,,NA,sshcfg,CHACHA20,ACC,QS,L,RFC 8439; Tabel 3.4,SISTEM DIPERKIRAKAN REC/I
+EP-S19,/etc/ssh/sshd_config,,NA,sshcfg,HMACSHA512,ACC,QS,L,FIPS 198-1; SP 800-131A Rev2,Token hmac-sha2-512-etm
+EP-S20,/etc/ssh/sshd_config,,NA,sshcfg,HMACSHA256ETM,ACC,QS,L,FIPS 198-1,Token hmac-sha2-256-etm
+EP-SN1,/opt/cscan-assets/safe/ep/README_ASET.txt,,NA,negative,NONE,NA,NA,NA,NA,NEGATIF: prosa menyebut RSA-1024/MD5; ekstensi .txt di luar TARGET_EXTENSIONS -> tidak boleh ada temuan
+EP-SN2,/opt/cscan-assets/safe/ep/dhparam3072.pem,,NA,trap,NONE,NA,NA,NA,NA,JEBAKAN: parameter DH (bukan kunci/sertifikat) ber-PEM. [PERLU VERIFIKASI] perilaku EP; bila EP melaporkan kunci -> false positive
+TR-S01,127.0.0.1:8443,,NA,tls_endpoint,RSA-3072,ACC,QV,M,SP 800-57r5; SP 800-52r2,cscan_fpr harus == SPKI EP-S02 (uji korelasi EP<->TR)
+TR-S02,127.0.0.1:8444,,NA,tls_endpoint,ECDSA-256,ACC,QV,M,FIPS 186-5; SP 800-52r2,cscan_fpr harus == SPKI EP-S05
+TR-S03,127.0.0.1:8445,,NA,tls_endpoint,ED25519,ACC,QV,M,FIPS 186-5,cscan_fpr harus == SPKI EP-S08; SISTEM DIPERKIRAKAN REC
+TR-S04,127.0.0.1:8443,,NA,tls_version,TLS13,ACC,QS,I,RFC 8446; SP 800-52r2,[PERLU KEPUTUSAN K-3] apakah aturan REC-hanya-PQC berlaku bagi versi protokol; kamus keluarkan REC
+SC-PY-01,/opt/cscan-corpus/safe/safe_corpus.py,26,PY,inventory,AESGCM,ACC,QS,L,SP 800-38D; Tabel 3.4,
+SC-PY-02,/opt/cscan-corpus/safe/safe_corpus.py,34,PY,inventory,CHACHA20POLY1305,ACC,QS,L,RFC 8439; Tabel 3.4,
+SC-PY-03,/opt/cscan-corpus/safe/safe_corpus.py,41,PY,inventory,SHA256,ACC,QS,L,FIPS 180-4; SP 800-131A Rev2,
+SC-PY-04,/opt/cscan-corpus/safe/safe_corpus.py,46,PY,inventory,SHA384,ACC,QS,L,FIPS 180-4,
+SC-PY-05,/opt/cscan-corpus/safe/safe_corpus.py,51,PY,inventory,HMACSHA256,ACC,QS,L,FIPS 198-1,
+SC-PY-06,/opt/cscan-corpus/safe/safe_corpus.py,56,PY,inventory,RSA4096,ACC,QV,M,SP 800-57r5,
+SC-PY-07,/opt/cscan-corpus/safe/safe_corpus.py,63,PY,inventory,OAEP,ACC,QU,L,SP 800-56B Rev2,Padding kuat; diperkirakan FN (tidak ada pola OAEP di WEAK_ALG/AST)
+SC-PY-08,/opt/cscan-corpus/safe/safe_corpus.py,70,PY,inventory,ECDSA-384,ACC,QV,M,FIPS 186-5,BUG B-1: sistem melaporkan RSA384/DEP/C pada baris ini (false positive kritikal)
+SC-PY-09,/opt/cscan-corpus/safe/safe_corpus.py,75,PY,inventory,ED25519,ACC,QV,M,FIPS 186-5,Diperkirakan FN
+SC-PY-10,/opt/cscan-corpus/safe/safe_corpus.py,80,PY,inventory,X25519,ACC,QV,M,SP 800-56A Rev3; IR 8547,Diperkirakan FN
+SC-PY-11,/opt/cscan-corpus/safe/safe_corpus.py,85,PY,inventory,HKDF,ACC,QS,L,SP 800-56C Rev2,Diperkirakan FN
+SC-PY-12,/opt/cscan-corpus/safe/safe_corpus.py,91,PY,inventory,PBKDF2,ACC,QS,L,SP 800-132,Diperkirakan FN
+SC-PY-13,/opt/cscan-corpus/safe/safe_corpus.py,97,PY,inventory,SCRYPT,ACC,QS,L,RFC 7914,Diperkirakan FN
+SC-PY-14,/opt/cscan-corpus/safe/safe_corpus.py,102,PY,inventory,CSPRNG,ACC,QS,I,SP 800-90A Rev1,Diperkirakan FN
+SC-PY-15,/opt/cscan-corpus/safe/safe_corpus.py,108,PY,inventory,MLKEM768,REC,QS,I,FIPS 203; IR 8547,REC sah (target PQC); diperkirakan FN
+SC-PY-16,/opt/cscan-corpus/safe/safe_corpus.py,115,PY,inventory,MLDSA65,REC,QS,I,FIPS 204; IR 8547,REC sah (target PQC); diperkirakan FN
+SC-PY-N1,/opt/cscan-corpus/safe/safe_corpus.py,120,PY,negative,NONE,NA,NA,NA,NA,NEGATIF: rahasia dari environment; tidak boleh terdeteksi hardcoded
+SC-PY-N2,/opt/cscan-corpus/safe/safe_corpus.py,124,PY,negative,NONE,NA,NA,NA,NA,NEGATIF: md5/sha1 hanya dalam komentar
+SC-PY-N3,/opt/cscan-corpus/safe/safe_corpus.py,129,PY,trap,NONE,NA,NA,NA,NA,JEBAKAN: deny-list; sistem TERBUKTI melaporkan MD5+DES (2 false positive)
+SC-PY-N4,/opt/cscan-corpus/safe/safe_corpus.py,134,PY,negative,NONE,NA,NA,NA,NA,NEGATIF: kode non-kriptografis
+SC-JS-01,/opt/cscan-corpus/safe/safe_corpus.js,11,JS,inventory,AESGCM,ACC,QS,L,SP 800-38D,Diperkirakan FN (SC JS = deteksi isu saja; lihat Blocker B-3)
+SC-JS-02,/opt/cscan-corpus/safe/safe_corpus.js,17,JS,inventory,SHA256,ACC,QS,L,FIPS 180-4,Diperkirakan FN
+SC-JS-03,/opt/cscan-corpus/safe/safe_corpus.js,22,JS,inventory,HMACSHA256,ACC,QS,L,FIPS 198-1,Diperkirakan FN
+SC-JS-04,/opt/cscan-corpus/safe/safe_corpus.js,27,JS,inventory,CSPRNG,ACC,QS,I,SP 800-90A Rev1,Diperkirakan FN
+SC-JS-05,/opt/cscan-corpus/safe/safe_corpus.js,32,JS,inventory,RSA3072,ACC,QV,M,SP 800-57r5,Diperkirakan FN
+SC-JS-06,/opt/cscan-corpus/safe/safe_corpus.js,37,JS,inventory,ED25519,ACC,QV,M,FIPS 186-5,Diperkirakan FN
+SC-JS-N1,/opt/cscan-corpus/safe/safe_corpus.js,41,JS,negative,NONE,NA,NA,NA,NA,NEGATIF: rahasia dari environment
+SC-JS-N2,/opt/cscan-corpus/safe/safe_corpus.js,44,JS,trap,NONE,NA,NA,NA,NA,JEBAKAN: deny-list; sistem TERBUKTI melaporkan MD5+RC4 (2 false positive)
+SC-TS-01,/opt/cscan-corpus/safe/safe_corpus.ts,11,TS,inventory,AESGCM,ACC,QS,L,SP 800-38D,Diperkirakan FN
+SC-TS-02,/opt/cscan-corpus/safe/safe_corpus.ts,17,TS,inventory,SHA384,ACC,QS,L,FIPS 180-4,Diperkirakan FN
+SC-TS-03,/opt/cscan-corpus/safe/safe_corpus.ts,22,TS,inventory,HMACSHA512,ACC,QS,L,FIPS 198-1,Diperkirakan FN
+SC-TS-04,/opt/cscan-corpus/safe/safe_corpus.ts,27,TS,inventory,ECDSA-256,ACC,QV,M,FIPS 186-5,Diperkirakan FN
+SC-TS-05,/opt/cscan-corpus/safe/safe_corpus.ts,34,TS,hardcoded,HARDCODED,DEP,QU,H,CWE-798; SP 800-57r5 (perlindungan kunci),BUG TERDOKUMENTASI: anotasi tipe TS mematahkan regex hardcoded -> FN disengaja diukur. [PERLU VERIFIKASI] nama komponen CBOM utk entri hardcoded
+SC-TS-N1,/opt/cscan-corpus/safe/safe_corpus.ts,37,TS,negative,NONE,NA,NA,NA,NA,NEGATIF: rahasia dari environment
+SC-JV-01,/opt/cscan-corpus/safe/SafeCorpus.java,19,JAVA,inventory,AESGCM,ACC,QS,L,SP 800-38D,Diperkirakan FN
+SC-JV-02,/opt/cscan-corpus/safe/SafeCorpus.java,24,JAVA,inventory,AES256,ACC,QS,L,FIPS 197; Tabel 3.4,Ukuran kunci ada di baris 26 (init(256)) -> menguji pencocokan baris
+SC-JV-03,/opt/cscan-corpus/safe/SafeCorpus.java,31,JAVA,inventory,SHA256,ACC,QS,L,FIPS 180-4,Diperkirakan FN
+SC-JV-04,/opt/cscan-corpus/safe/SafeCorpus.java,36,JAVA,inventory,HMACSHA256,ACC,QS,L,FIPS 198-1,Diperkirakan FN
+SC-JV-05,/opt/cscan-corpus/safe/SafeCorpus.java,41,JAVA,inventory,RSA4096,ACC,QV,M,SP 800-57r5,Diperkirakan FN: initialize(4096) berada di baris berbeda dari KeyPairGenerator
+SC-JV-06,/opt/cscan-corpus/safe/SafeCorpus.java,48,JAVA,inventory,ED25519,ACC,QV,M,FIPS 186-5,BUG B-1: sistem TERBUKTI melaporkan RSA2551/WEAKKL/H pada baris 47-48 (false positive)
+SC-JV-07,/opt/cscan-corpus/safe/SafeCorpus.java,53,JAVA,inventory,CSPRNG,ACC,QS,I,SP 800-90A Rev1,Diperkirakan FN
+SC-JV-N1,/opt/cscan-corpus/safe/SafeCorpus.java,57,JAVA,trap,NONE,NA,NA,NA,NA,JEBAKAN: DESede/MD5 hanya dalam komentar
+SC-JV-N2,/opt/cscan-corpus/safe/SafeCorpus.java,61,JAVA,negative,NONE,NA,NA,NA,NA,NEGATIF: rahasia dari environment

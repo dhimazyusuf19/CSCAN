@@ -1,0 +1,8 @@
+{
+  "scan_paths": {
+    "linux": ["/opt/cscan-assets/safe/ep", "/etc/ssh", "/home/josh1/.ssh"],
+    "windows": []
+  },
+  "exclude_dirs": {"linux": [], "windows": []},
+  "pfx_passwords": ["cscan"]
+}
