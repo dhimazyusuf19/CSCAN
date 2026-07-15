@@ -1,0 +1,6 @@
+{
+  "scan_paths": ["/opt/cscan-corpus/safe"],
+  "exclude_dirs": [],
+  "exclude_files": [],
+  "lang_filter": null
+}

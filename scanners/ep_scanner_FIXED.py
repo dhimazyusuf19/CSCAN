@@ -66,7 +66,7 @@ if IS_WINDOWS:
     LOG_DIR  = r"C:\ProgramData\cscan\logs"
     LOG_FILE = os.path.join(LOG_DIR, "endpoint.log")
 else:
-    LOG_DIR  = "/var/log/cscan"
+    LOG_DIR  = "/var/ossec/logs/cscan"
     LOG_FILE = os.path.join(LOG_DIR, "endpoint.log")
 
 HOST_ID     = socket.gethostname()
@@ -119,7 +119,7 @@ TARGET_EXTENSIONS = {
 # Default skip dirs (bisa diperluas dari ep_config.json)
 SKIP_DIRS_LINUX_DEFAULT = {
     "/proc", "/sys", "/dev", "/run", "/snap",
-    "/var/log/cscan",   # skip log kita sendiri
+    "/var/ossec/logs/cscan",   # skip log kita sendiri
 }
 
 SKIP_DIRS_WINDOWS_DEFAULT = {
@@ -546,16 +546,36 @@ def parse_certificate(filepath, ft):
 # =====================================================================
 # PARSER: PFX / P12 (PKCS#12)
 # =====================================================================
+# [FN-FIX 29] Kandidat password PFX/P12: tanpa password, password kosong,
+# lalu daftar dari konfigurasi (key "pfx_passwords" pada ep_config.json).
+PFX_PASSWORDS = []
+
+def _pfx_password_candidates():
+    cands = [None, b""]
+    for p in PFX_PASSWORDS:
+        if isinstance(p, str) and p:
+            cands.append(p.encode("utf-8"))
+    return cands
+
 def parse_pfx(filepath, ft):
     results = []
     try:
         data = Path(filepath).read_bytes()
-        try:
-            private_key, cert, _ = pkcs12.load_key_and_certificates(
-                data, None, default_backend()
-            )
-        except Exception:
-            # Kemungkinan password-protected — aset TERDETEKSI, atribut nihil
+        # [FN-FIX 29] Coba semua kandidat password (None, "", lalu config)
+        private_key = cert = None
+        loaded = False
+        for pw in _pfx_password_candidates():
+            try:
+                private_key, cert, _ = pkcs12.load_key_and_certificates(
+                    data, pw, default_backend()
+                )
+                loaded = True
+                break
+            except Exception:
+                continue
+        if not loaded:
+            # Password-protected & password tak diketahui — aset TERDETEKSI,
+            # atribut nihil
             results.append(nodata_log(filepath, ft, reason="ENCRYPTED"))
             return results
 
@@ -1085,6 +1105,8 @@ def main():
     # =========================================================
     global SKIP_DIRS_LINUX, SKIP_DIRS_WINDOWS
     cfg = load_config(args.config)
+    # [FN-FIX 29] Password kandidat untuk aset PFX/P12 terenkripsi
+    globals()["PFX_PASSWORDS"] = cfg.get("pfx_passwords", [])
 
     # Gabungkan exclude_dirs dari config ke set aktif (per OS)
     os_key = "windows" if IS_WINDOWS else "linux"

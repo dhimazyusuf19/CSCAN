@@ -26,7 +26,7 @@ from pathlib import Path
 # =====================================================================
 # KONFIGURASI
 # =====================================================================
-LOG_DIR     = "/var/log/cscan"
+LOG_DIR     = "/var/ossec/logs/cscan"
 LOG_FILE    = os.path.join(LOG_DIR, "sourcecode.log")
 CONFIG_FILE = os.path.join(os.path.dirname(__file__), "sc_config.json")
 HOST_ID     = socket.gethostname()
@@ -237,13 +237,13 @@ HARDCODED_PATTERNS = [
     # Password/secret string assignment
     (re.compile(
         r'(?:password|passwd|secret|api[_\-]?key|private[_\-]?key|token|auth[_\-]?token)'
-        r'\s*[=:]\s*["\'][^"\']{8,}["\']',
+        r'(?:\s*:\s*[A-Za-z_][\w.<>\[\]|]*)?\s*[=:]\s*["\'][^"\']{8,}["\']',
         re.IGNORECASE),
-     "HARDPASS", "HARDCODE", "C"),
+     "HARDPASS", "HARDCODE", "H"),
 
     # JWT secret
     (re.compile(
-        r'(?:jwt[_\-]?secret|signing[_\-]?key|secret[_\-]?key)\s*[=:]\s*["\'][^"\']{8,}["\']',
+        r'(?:jwt[_\-]?secret|signing[_\-]?key|secret[_\-]?key)(?:\s*:\s*[A-Za-z_][\w.<>\[\]|]*)?\s*[=:]\s*["\'][^"\']{8,}["\']',
         re.IGNORECASE),
      "HARDKEY", "HARDCODE", "C"),
 
@@ -349,7 +349,48 @@ SAFE_ALG_PATTERNS = [
      "symmetric_map", lambda m: "AESGCM", False),
     (re.compile(r'Cipher\.getInstance\(\s*["\']ChaCha20-Poly1305', re.IGNORECASE),
      "symmetric_map", lambda m: "CHACHA20POLY1305", False),
+    # --- [FN-FIX 29] CSPRNG & kunci asimetris (JS/TS/Java) ---
+    (re.compile(r'\brandomBytes\s*\(|\brandomUUID\s*\(|getRandomValues\s*\('),
+     "rng_map", lambda m: "CSPRNG", False),
+    (re.compile(r'new\s+SecureRandom\s*\(|SecureRandom\.getInstanceStrong\s*\('),
+     "rng_map", lambda m: "CSPRNG", False),
+    (re.compile(r'generateKeyPair(?:Sync)?\(\s*["\']ed25519["\']', re.IGNORECASE),
+     "asymmetric_algorithms", lambda m: "ED25519", False),
+    (re.compile(r'generateKeyPair(?:Sync)?\(\s*["\']x25519["\']', re.IGNORECASE),
+     "asymmetric_algorithms", lambda m: "X25519", False),
+    (re.compile(r'(?:KeyPairGenerator|KeyFactory|Signature)\.getInstance\(\s*["\']Ed25519["\']'),
+     "asymmetric_algorithms", lambda m: "ED25519", False),
+    (re.compile(
+        r'namedCurve\s*:\s*["\'](?:'
+        r'P-(256|384|521)|'
+        r'(prime256v1|secp256r1)|'
+        r'(secp384r1)|'
+        r'(secp521r1)'
+        r')["\']',
+        re.IGNORECASE
+     ),
+     "asymmetric_algorithms",
+     lambda m: (
+         "ECDSA" + m.group(1)
+         if m.group(1)
+         else "ECDSA256"
+         if m.group(2)
+         else "ECDSA384"
+         if m.group(3)
+         else "ECDSA521"
+     ),
+     False),
 ]
+
+# [FN-FIX 29] Keygen dengan ukuran kunci yang kerap berada pada baris berbeda
+# (Java init()/initialize(); JS modulusLength). Melihat maks. 3 baris berikut.
+KEYGEN_LOOKAHEAD_PATTERNS = [
+    (re.compile(r'generateKeyPair(?:Sync)?\(\s*["\']rsa["\']', re.IGNORECASE), "RSA"),
+    (re.compile(r'KeyPairGenerator\.getInstance\(\s*["\']RSA["\']'), "RSA"),
+    (re.compile(r'KeyGenerator\.getInstance\(\s*["\']AES["\']'), "AES"),
+]
+_KEYGEN_SIZE_RE = re.compile(
+    r'(?:modulusLength\s*[:=]\s*|\.initialize\(\s*|\.init\(\s*)(\d{3,4})\b')
 
 # Token konteks pemanggilan API kripto — dipakai (a) pola SAFE generik
 # berbasis string (WebCrypto) dan (b) penekan false-positive string literal.
@@ -398,11 +439,11 @@ def _is_string_literal_mention(line, match):
 KEYLENGTH_PATTERNS = [
     # RSA key generation
     (re.compile(r'(?:generate_private_key|RSA\.generate|genrsa|KeyPairGenerator)'
-                r'.*?(\d{3,4})', re.IGNORECASE),
+                r'.*?(?<!\w)(\d{3,4})(?!\w)', re.IGNORECASE),
      "RSA", "KEYGEN"),
 
     # AES key
-    (re.compile(r'AES.*?(\d{3})\s*(?:bit|_bit)?', re.IGNORECASE),
+    (re.compile(r'AES.*?(?<!\w)(\d{3})(?:\s*(?:bit|_bit))?(?!\w)', re.IGNORECASE),
      "AES", "KEYGEN"),
 
     # get_random_bytes / os.urandom dengan ukuran kecil
@@ -513,6 +554,25 @@ PY_FUNC_ALG_MAP = {
 
 _ASYM_FAMILIES = {"RSA", "DSA", "EC", "DH"}
 
+# [FN-FIX 29] Perluasan pemetaan fungsi Python -> kamus (via update() agar
+# blok asli tidak berubah): padding OAEP/PSS, Ed25519/X25519, KDF, CSPRNG.
+PY_FUNC_ALG_MAP.update({
+    "padding.OAEP":               ("padding_map", "OAEP",   "NOISSUE", "INVENTORY"),
+    "OAEP":                       ("padding_map", "OAEP",   "NOISSUE", "INVENTORY"),
+    "padding.PSS":                ("padding_map", "PSS",    "NOISSUE", "INVENTORY"),
+    "Ed25519PrivateKey.generate": ("asymmetric_algorithms", "ED25519", "NOISSUE", "INVENTORY"),
+    "X25519PrivateKey.generate":  ("asymmetric_algorithms", "X25519",  "NOISSUE", "INVENTORY"),
+    "HKDF":                       ("kdf_map", "HKDF",   "NOISSUE", "INVENTORY"),
+    "HKDFExpand":                 ("kdf_map", "HKDF",   "NOISSUE", "INVENTORY"),
+    "PBKDF2HMAC":                 ("kdf_map", "PBKDF2", "NOISSUE", "INVENTORY"),
+    "Scrypt":                     ("kdf_map", "SCRYPT", "NOISSUE", "INVENTORY"),
+    "secrets.token_bytes":        ("rng_map", "CSPRNG", "NOISSUE", "INVENTORY"),
+    "secrets.token_hex":          ("rng_map", "CSPRNG", "NOISSUE", "INVENTORY"),
+    "secrets.token_urlsafe":      ("rng_map", "CSPRNG", "NOISSUE", "INVENTORY"),
+    "secrets.SystemRandom":       ("rng_map", "CSPRNG", "NOISSUE", "INVENTORY"),
+    "os.urandom":                 ("rng_map", "CSPRNG", "NOISSUE", "INVENTORY"),
+})
+
 def lookup_profile(section, code):
     """Ambil (kode, ST, QR, SEV) dari seksi kamus tertentu. alg_map ditangani terpisah."""
     if section is None or code is None:
@@ -524,7 +584,12 @@ def lookup_profile(section, code):
     if entry is None:
         print(f"[CSCAN][SC][WARN] Kode '{code}' tidak ditemukan pada seksi '{section}' kamus.")
         return ("UNK", "UNK", "QU", "M")
-    alg, st, qr, sev = entry
+    if len(entry) == 3:
+        # Seksi 3-kolom (mis. padding_map): [kode, ST, SEV]; QR default QU.
+        alg, st, sev = entry
+        qr = "QU"
+    else:
+        alg, st, qr, sev = entry
     return (alg, st, qr, sev)
 
 def classify_asym_call(family, kl_str):
@@ -540,6 +605,29 @@ def classify_asym_call(family, kl_str):
         return "UNK", "QV", "M"
     st, sev = classify_keylength(family, kl_str)
     return st, "QV", sev
+
+# [FN-FIX 29] Deteksi nama algoritma PQC (FIPS 203/204) pada teks/argumen.
+_PQC_NAME_RE = [
+    (re.compile(r"ML-?KEM-?(512|768|1024)", re.IGNORECASE), "MLKEM"),
+    (re.compile(r"ML-?DSA-?(44|65|87)", re.IGNORECASE), "MLDSA"),
+    (re.compile(r"KYBER-?(512|768|1024)", re.IGNORECASE), "MLKEM"),
+]
+
+def _pqc_code_from_name(text):
+    # Kembalikan (alg, ST, QR, SEV) bila teks memuat nama algoritma PQC.
+    d = load_classification_dict()
+    for rx, fam in _PQC_NAME_RE:
+        m = rx.search(text)
+        if not m:
+            continue
+        size = m.group(1)
+        entry = d.get("alg_map", {}).get(fam, {}).get(size)
+        if entry:
+            return tuple(entry)
+        entry = d.get("pqc_map", {}).get(fam)
+        if entry:
+            return (f"{fam}{size}", entry[1], entry[2], entry[3])
+    return None
 
 class PythonASTAnalyzer(ast.NodeVisitor):
     """
@@ -606,7 +694,10 @@ class PythonASTAnalyzer(ast.NodeVisitor):
         fn_short = fn_name.split(".")[-1] if "." in fn_name else fn_name
         fn_full  = fn_name
 
-        mapping = PY_FUNC_ALG_MAP.get(fn_full) or PY_FUNC_ALG_MAP.get(fn_short)
+        fn_tail2 = ".".join(fn_full.split(".")[-2:])
+        mapping = (PY_FUNC_ALG_MAP.get(fn_full)
+                   or PY_FUNC_ALG_MAP.get(fn_tail2)
+                   or PY_FUNC_ALG_MAP.get(fn_short))
 
         if mapping:
             section, code, issue, issuetype = mapping
@@ -615,8 +706,16 @@ class PythonASTAnalyzer(ast.NodeVisitor):
             if section == "alg_map":
                 # Keluarga asimetris: klasifikasi bergantung ukuran kunci,
                 # diambil dari kamus lewat classify_asym_call/classify_keylength.
+                # [FN-FIX 29] Objek kurva EC (mis. ec.SECP384R1()) tidak membawa
+                # literal integer -- ekstrak ukurannya dari nama kurva argumen.
+                if code == "EC" and kl == "NODATA":
+                    curve_kl = self._extract_curve_bits(node)
+                    if curve_kl:
+                        kl = curve_kl
                 st, qr, sev = classify_asym_call(code, kl if kl != "NODATA" else None)
                 alg = f"{code}{kl}" if kl != "NODATA" else code
+                if code == "EC" and kl != "NODATA":
+                    alg = f"ECDSA{kl}"
             else:
                 alg, st, qr, sev = lookup_profile(section, code)
                 # Perbaiki ALG/AES kalau ukuran kunci simetris eksplisit tersedia
@@ -628,6 +727,16 @@ class PythonASTAnalyzer(ast.NodeVisitor):
 
             self._add_finding(node, lib_code, fn_name, alg, kl,
                               [issue], issuetype, st, qr, sev)
+
+        # [FN-FIX 29] PQC via liboqs: oqs.KeyEncapsulation("ML-KEM-768"),
+        # oqs.Signature("ML-DSA-65"), dll. Nama mekanisme dibaca dari argumen.
+        elif fn_short in ("KeyEncapsulation", "Signature") and "oqs" in fn_full.lower():
+            pqc_name = self._extract_string_arg(node, 0) or ""
+            pqc = _pqc_code_from_name(pqc_name)
+            if pqc:
+                p_alg, p_st, p_qr, p_sev = pqc
+                self._add_finding(node, "OQS", fn_full, p_alg, "NODATA",
+                                  ["NOISSUE"], "INVENTORY", p_st, p_qr, p_sev)
 
         # Deteksi hashlib.new("md5") style
         elif fn_short == "new" and self._is_hashlib_call(node):
@@ -721,6 +830,23 @@ class PythonASTAnalyzer(ast.NodeVisitor):
                 return arg.value
         except IndexError:
             pass
+        return None
+
+    def _extract_curve_bits(self, node):
+        # [FN-FIX 29] Ekstrak ukuran kunci dari nama kurva EC pada argumen call.
+        for sub in ast.walk(node):
+            name = ""
+            if isinstance(sub, ast.Attribute):
+                name = sub.attr
+            elif isinstance(sub, ast.Name):
+                name = sub.id
+            if not name:
+                continue
+            m = re.search("SEC[PT]([0-9]{3})[RK][0-9]", name, re.IGNORECASE)
+            if m:
+                return m.group(1)
+            if re.search("PRIME256V1|X9_62", name, re.IGNORECASE):
+                return "256"
         return None
 
     def _extract_keylength_arg(self, node):
@@ -818,7 +944,7 @@ def regex_scan_file(filepath, lang):
                     findings.append(Finding(
                         fp=filepath, lang=lang, lib=lib,
                         fn=f"hardcoded:{issue.lower()}",
-                        alg="NODATA", kl="NODATA",
+                        alg="HARDCODED", kl="NODATA",
                         issues=[issue], issuetype=issuetype,
                         line_no=line_no,
                         st="DEP", qr="QU", sev=sev
@@ -898,6 +1024,50 @@ def regex_scan_file(filepath, lang):
                         issues=[], issuetype="INVENTORY",
                         line_no=line_no,
                         st=p_st, qr=p_qr, sev=p_sev
+                    ))
+
+            # 6. [FN-FIX 29] Nama algoritma PQC (ML-KEM/ML-DSA) via regex.
+            #    Python TIDAK ikut: sudah ditangani AST (oqs) agar tidak ganda.
+            if lang != "PY":
+                pqc = _pqc_code_from_name(line)
+                if pqc:
+                    alg_p, q_st, q_qr, q_sev = pqc
+                    findings.append(Finding(
+                        fp=filepath, lang=lang, lib=lib,
+                        fn="pqc:" + alg_p.lower(),
+                        alg=alg_p, kl="NODATA",
+                        issues=[], issuetype="INVENTORY",
+                        line_no=line_no,
+                        st=q_st, qr=q_qr, sev=q_sev
+                    ))
+
+            # 6b. [FN-FIX 29] Keygen dgn ukuran kunci lintas-baris (JS/TS/JAVA):
+            #     Java initialize()/init() dan JS/TS modulusLength kerap berada
+            #     pada baris berbeda dari getInstance()/generateKeyPair().
+            if lang in ("JS", "TS", "JAVA"):
+                for kg_pattern, kg_fam in KEYGEN_LOOKAHEAD_PATTERNS:
+                    if not kg_pattern.search(line):
+                        continue
+                    ctx = " ".join(lines[line_no - 1: line_no + 3])
+                    size_m = _KEYGEN_SIZE_RE.search(ctx)
+                    kl_val = size_m.group(1) if size_m else None
+                    if kg_fam == "AES":
+                        if not kl_val:
+                            continue
+                        alg_code, k_st, k_qr, k_sev = lookup_profile(
+                            "symmetric_map", f"AES{kl_val}")
+                        if k_st == "UNK":
+                            continue
+                    else:
+                        k_st, k_qr, k_sev = classify_asym_call(kg_fam, kl_val)
+                        alg_code = f"{kg_fam}{kl_val}" if kl_val else kg_fam
+                    findings.append(Finding(
+                        fp=filepath, lang=lang, lib=lib,
+                        fn="keygen:" + kg_fam.lower(),
+                        alg=alg_code, kl=kl_val or "NODATA",
+                        issues=[], issuetype="INVENTORY",
+                        line_no=line_no,
+                        st=k_st, qr=k_qr, sev=k_sev
                     ))
 
     except Exception:

@@ -1,0 +1,8 @@
+{
+  "domains": [
+    {"domain": "127.0.0.1", "port": 8443, "category": "internal"},
+    {"domain": "127.0.0.1", "port": 8444, "category": "internal"},
+    {"domain": "127.0.0.1", "port": 8445, "category": "internal"}
+  ],
+  "exclude_domains": []
+}

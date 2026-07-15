@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "2.2.1-sc-unified",
+    "version": "2.2.2",
     "description": "Kamus klasifikasi kriptografi tunggal CSCAN (gabungan crypto_dictionary + cscan_dictionary).",
     "consolidation_note": "Digabung aditif: entri unik di-union; pada tumpang-tindih nilai cscan dipertahankan (nol regresi).",
     "sources_asserted": "Glosarium Kriptografi CSCAN — digunakan oleh tr_scanner_active.py, ep_scanner.py, sc_scanner_fixed.py",
@@ -45,7 +45,8 @@
       "DIFF: ssh_alg_map.aes192-ctr: ['AES192CTR', 'ACC', 'QS', 'I'] -> ['AES192CTR', 'ACC', 'QS', 'L']",
       "DIFF: ssh_alg_map.umac-128@openssh.com: ['UMAC128', 'ACC', 'QS', 'I'] -> ['UMAC128', 'ACC', 'QS', 'L']",
       "DIFF: ssh_alg_map.umac-128-etm@openssh.com: ['UMAC128ETM', 'ACC', 'QS', 'I'] -> ['UMAC128ETM', 'ACC', 'QS', 'L']"
-    ]
+    ],
+    "changelog_v2.2.2": "v2.2.2: REC-eksklusif-PQC tahap 2 (ED25519/X25519/ssh/TLS13 -> ACC); entri ECDSA256/384/521 & X25519 (asymmetric_algorithms); HKDF/SCRYPT/CSPRNG/OAEP/PSS -> ACC."
   },
   "severity_order": {
     "C": 4,
@@ -194,7 +195,7 @@
     "ED25519": {
       "256": [
         "ED25519",
-        "REC",
+        "ACC",
         "QV",
         "M"
       ]
@@ -202,7 +203,7 @@
     "ED448": {
       "448": [
         "ED448",
-        "REC",
+        "ACC",
         "QV",
         "M"
       ]
@@ -334,63 +335,63 @@
     ],
     "sha512_224": [
       "SHA512_224",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "sha512_256": [
       "SHA512_256",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "sha3_224": [
       "SHA3_224",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "sha3_256": [
       "SHA3_256",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "sha3_384": [
       "SHA3_384",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "sha3_512": [
       "SHA3_512",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "shake_128": [
       "SHAKE128",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "shake_256": [
       "SHAKE256",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "blake2b": [
       "BLAKE2B",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "blake2s": [
       "BLAKE2S",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "ripemd160": [
       "RIPEMD160",
@@ -457,15 +458,15 @@
     ],
     "AES192": [
       "AES192",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "AES256": [
       "AES256",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "CHACHA20": [
       "CHACHA20",
@@ -613,7 +614,7 @@
     ],
     "TLSv1.3": [
       "TLS13",
-      "REC",
+      "ACC",
       "I"
     ]
   },
@@ -851,9 +852,9 @@
     ],
     "HMACSHA3": [
       "HMACSHA3",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ]
   },
   "rng_map": {
@@ -872,21 +873,21 @@
     ],
     "CSPRNG": [
       "CSPRNG",
-      "REC",
+      "ACC",
       "QS",
       "I"
     ],
     "OSRANDOM": [
       "OSRANDOM",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "HWRNG": [
       "HWRNG",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "RANDOM": [
       "WEAKRNG",
@@ -896,15 +897,15 @@
     ],
     "SECRETS": [
       "SECRETS",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "URANDOM": [
       "URANDOM",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ]
   },
   "kdf_map": {
@@ -917,27 +918,27 @@
     ],
     "BCRYPT": [
       "BCRYPT",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "SCRYPT": [
       "SCRYPT",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "ARGON2": [
       "ARGON2",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "HKDF": [
       "HKDF",
-      "REC",
+      "ACC",
       "QS",
-      "I"
+      "L"
     ],
     "CONCATKDF": [
       "CONCATKDF",
@@ -967,13 +968,13 @@
     ],
     "OAEP": [
       "OAEP",
-      "REC",
-      "I"
+      "ACC",
+      "L"
     ],
     "PSS": [
       "PSS",
-      "REC",
-      "I"
+      "ACC",
+      "L"
     ],
     "PKCS5": [
       "PKCS5",
@@ -1200,7 +1201,7 @@
       "/dev",
       "/run",
       "/snap",
-      "/var/log/cscan"
+      "/var/ossec/logs/cscan"
     ],
     "windows": [
       "C:\\Windows\\WinSxS",
@@ -1360,7 +1361,7 @@
     ],
     "curve25519-sha256": [
       "X25519",
-      "REC",
+      "ACC",
       "QV",
       "M"
     ],
@@ -1396,7 +1397,7 @@
     ],
     "ssh-ed25519": [
       "ED25519",
-      "REC",
+      "ACC",
       "QV",
       "M"
     ],
@@ -1492,13 +1493,13 @@
     ],
     "ssh-ed448": [
       "ED448",
-      "REC",
+      "ACC",
       "QV",
       "M"
     ],
     "sk-ssh-ed25519@openssh.com": [
       "ED25519SK",
-      "REC",
+      "ACC",
       "QV",
       "M"
     ],
@@ -1534,7 +1535,7 @@
     ],
     "curve25519-sha256@libssh.org": [
       "X25519",
-      "REC",
+      "ACC",
       "QV",
       "M"
     ],
@@ -1974,13 +1975,37 @@
     ],
     "ED25519": [
       "ED25519",
-      "REC",
+      "ACC",
       "QV",
       "M"
     ],
     "ED448": [
       "ED448",
-      "REC",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "X25519": [
+      "X25519",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ECDSA256": [
+      "ECDSA256",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ECDSA384": [
+      "ECDSA384",
+      "ACC",
+      "QV",
+      "M"
+    ],
+    "ECDSA521": [
+      "ECDSA521",
+      "ACC",
       "QV",
       "M"
     ]
