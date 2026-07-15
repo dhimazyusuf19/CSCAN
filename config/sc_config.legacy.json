@@ -1,0 +1,8 @@
+{
+  "scan_paths": [
+    "/opt/cscan_corpus/legacy"
+  ],
+  "exclude_dirs": [],
+  "exclude_files": [],
+  "lang_filter": null
+}

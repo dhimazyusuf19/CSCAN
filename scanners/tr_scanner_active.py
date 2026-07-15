@@ -295,12 +295,17 @@ def scan_tls(domain, port=443):
         ctx.check_hostname = False
         ctx.verify_mode    = ssl.CERT_NONE
 
-        # Aktifkan semua versi TLS untuk deteksi (termasuk yang deprecated)
+        # Izinkan observasi endpoint legacy hanya pada context scanner ini.
         try:
-            ctx.minimum_version = ssl.TLSVersion.MINIMUM_SUPPORTED
+            ctx.set_ciphers("AES128-SHA:AES256-SHA:@SECLEVEL=0")
+        except ssl.SSLError:
+            ctx.set_ciphers("DEFAULT:@SECLEVEL=0")
+
+        try:
+            ctx.minimum_version = ssl.TLSVersion.TLSv1
             ctx.maximum_version = ssl.TLSVersion.MAXIMUM_SUPPORTED
         except AttributeError:
-            pass  # Versi Python lama, skip
+            pass
 
         with socket.create_connection((domain, port), timeout=TIMEOUT) as sock:
             with ctx.wrap_socket(sock, server_hostname=domain) as ssock:

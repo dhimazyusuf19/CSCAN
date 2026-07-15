@@ -1,0 +1,14 @@
+[CSCAN][TR-PY] Config       : tr_config_legacy.json
+[CSCAN][TR-PY] Exclude      : 0 domain dilewati
+[CSCAN][TR-PY] Host         : josh2
+[CSCAN][TR-PY] Log output   : /var/log/cscan/traffic.log
+[CSCAN][TR-PY] Total domain : 1
+[CSCAN][TR-PY] Scanning...
+
+  → [INTERNAL] 127.0.0.1:8446 ... [CSCAN][TR] Klasifikasi dimuat dari cscan_dictionary.json (sumber tunggal).
+OK
+
+[CSCAN][TR-PY] Scan selesai.
+[CSCAN][TR-PY] Berhasil    : 1
+[CSCAN][TR-PY] Gagal       : 0
+[CSCAN][TR-PY] Log tersimpan: /var/log/cscan/traffic.log

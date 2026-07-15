@@ -1,0 +1,15 @@
+/home/josh2/testbed/paket_legacy/ep_scanner_FIXED.py:691: CryptographyDeprecationWarning: SSH DSA keys are deprecated and will be removed in a future release.
+  lambda d: load_ssh_public_key(d, default_backend()),
+[CSCAN][EP] Config         : ep_config_legacy.json
+[CSCAN][EP] Exclude dirs   : 6 direktori
+[CSCAN][EP] OS terdeteksi  : Linux (LNX)
+[CSCAN][EP] Host           : josh2
+[CSCAN][EP] Log output     : /var/log/cscan/endpoint.log
+[CSCAN][EP] Path di-scan   : ['/data/legacy_ep', '/data/legacy_ssh']
+[CSCAN][EP] Scanning...
+
+[CSCAN][EP] Klasifikasi dimuat dari cscan_dictionary.json (sumber tunggal).
+[CSCAN][EP] Scan selesai.
+[CSCAN][EP] File ditemukan : 6
+[CSCAN][EP] Log entries    : 10
+[CSCAN][EP] Log tersimpan  : /var/log/cscan/endpoint.log

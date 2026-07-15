@@ -1,0 +1,13 @@
+{
+  "scan_paths": {
+    "linux": [
+      "/root/.pki/cscan_legacy",
+      "/etc/ssh"
+    ],
+    "windows": []
+  },
+  "exclude_dirs": {
+    "linux": [],
+    "windows": []
+  }
+}

@@ -1,0 +1,1829 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:ec9c23e6-62a5-48a3-8b43-2b023b546493",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-15T08:49:14Z",
+    "component": {
+      "type": "application",
+      "name": "CSCAN",
+      "description": "Cryptographic asset discovery, hasil konversi log EP/TR/SC menjadi CBOM."
+    },
+    "properties": [
+      {
+        "name": "cscan:lines_processed",
+        "value": "40"
+      },
+      {
+        "name": "cscan:lines_skipped",
+        "value": "0"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA1024@1024#EP:/data/legacy_ep/cert_sha1.pem:NODATA",
+      "name": "RSA1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ep/cert_sha1.pem"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PEM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/cf0257f7a2deab064f30fa425962de605f7015d3331db21637c45e196f5452bc",
+      "name": "legacy-md5.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "legacy-md5.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "20281017",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA1024@1024#EP:/data/legacy_ep/cert_md5.pem:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ep/cert_md5.pem"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PEM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA1024@1024#EP:/data/legacy_ep/id_rsa1024.pem:NODATA",
+      "name": "RSA1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ep/id_rsa1024.pem"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PEM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA1024@1024#EP:/data/legacy_ep/cert_md5.pem:NODATA",
+      "name": "RSA1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ep/cert_md5.pem"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PEM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA2048@2048#EP:/data/legacy_ssh/ssh_host_rsa_key.pub:NODATA",
+      "name": "RSA2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "LEG"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "H"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/ssh_host_rsa_key.pub"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PUB"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/DHGRP1SHA1@diffie-hellman-group1-sha1#EP:/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf:NODATA",
+      "name": "DHGRP1SHA1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "diffie-hellman-group1-sha1"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/KEXALGORITHMS",
+      "name": "KEXALGORITHMS",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "KEXALGORITHMS",
+          "notValidAfter": "NOEXP",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/DHGRP1SHA1@diffie-hellman-group1-sha1#EP:/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/3DES@3des-cbc#EP:/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf:NODATA",
+      "name": "3DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "blockcipher",
+          "parameterSetIdentifier": "3des-cbc"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/CIPHERS",
+      "name": "CIPHERS",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CIPHERS",
+          "notValidAfter": "NOEXP",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/3DES@3des-cbc#EP:/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HMACMD5@hmac-md5#EP:/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf:NODATA",
+      "name": "HMACMD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "hmac-md5"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/MACS",
+      "name": "MACS",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "MACS",
+          "notValidAfter": "NOEXP",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/HMACMD5@hmac-md5#EP:/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSASHA1@ssh-rsa#EP:/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf:NODATA",
+      "name": "RSASHA1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "ssh-rsa"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/HOSTKEYALGORITHMS",
+      "name": "HOSTKEYALGORITHMS",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "HOSTKEYALGORITHMS",
+          "notValidAfter": "NOEXP",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/DSA1024@ssh-dss#EP:/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/DSA1024@ssh-dss#EP:/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf:NODATA",
+      "name": "DSA1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "ssh-dss"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084902"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/MD5#SC:/data/legacy_corpus/ts/weak_ts_corpus.ts:11",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/ts/weak_ts_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "crypto.createHash('md5')"
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "11"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "BROKENHASH"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/DES56#SC:/data/legacy_corpus/ts/weak_ts_corpus.ts:16",
+      "name": "DES56",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "blockcipher"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/ts/weak_ts_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "createCipheriv('des"
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "16"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "WEAKALG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECB#SC:/data/legacy_corpus/ts/weak_ts_corpus.ts:16",
+      "name": "ECB",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/ts/weak_ts_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "ecb"
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "16"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "ECBMODE,WEAKMODE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HARDCODED#SC:/data/legacy_corpus/ts/weak_ts_corpus.ts:20",
+      "name": "HARDCODED",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "H"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/ts/weak_ts_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hardcoded:hardpass"
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "20"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "HARDPASS"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA1#SC:/data/legacy_corpus/ts/weak_ts_corpus.ts:24",
+      "name": "SHA1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/ts/weak_ts_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "sha1"
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "24"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "BROKENHASH"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/MD5#SC:/data/legacy_corpus/python/weak_python_corpus.py:19",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/python/weak_python_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hashlib.md5"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "19"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "BROKENHASH"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/DES56#SC:/data/legacy_corpus/python/weak_python_corpus.py:24",
+      "name": "DES56",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "blockcipher"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/python/weak_python_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "DES"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "24"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "WEAKALG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA1024@1024#SC:/data/legacy_corpus/python/weak_python_corpus.py:30",
+      "name": "RSA1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "1024",
+          "classicalSecurityLevel": 80
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/python/weak_python_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "RSA.generate(1024"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "30"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "WEAKKL"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HMACSHA256#SC:/data/legacy_corpus/python/weak_python_corpus.py:43",
+      "name": "HMACSHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/python/weak_python_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hmac.new"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "43"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/DES56#SC:/data/legacy_corpus/python/weak_python_corpus.py:13",
+      "name": "DES56",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "blockcipher"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/python/weak_python_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "DES"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "13"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "WEAKALG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECB#SC:/data/legacy_corpus/python/weak_python_corpus.py:24",
+      "name": "ECB",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/python/weak_python_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "ECB"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "24"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "ECBMODE,WEAKMODE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HARDCODED#SC:/data/legacy_corpus/python/weak_python_corpus.py:34",
+      "name": "HARDCODED",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "H"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/python/weak_python_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hardcoded:hardpass"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "34"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "HARDPASS"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA1#SC:/data/legacy_corpus/python/weak_python_corpus.py:43",
+      "name": "SHA1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/python/weak_python_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hashlib.sha1"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "43"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "BROKENHASH"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/MD5#SC:/data/legacy_corpus/js/weak_js_corpus.js:12",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/js/weak_js_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "crypto.createHash('md5')"
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "12"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "BROKENHASH"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/DES56#SC:/data/legacy_corpus/js/weak_js_corpus.js:17",
+      "name": "DES56",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "blockcipher"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/js/weak_js_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "createCipheriv('des"
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "17"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "WEAKALG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECB#SC:/data/legacy_corpus/js/weak_js_corpus.js:17",
+      "name": "ECB",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/js/weak_js_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "ecb"
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "17"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "ECBMODE,WEAKMODE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HARDCODED#SC:/data/legacy_corpus/js/weak_js_corpus.js:21",
+      "name": "HARDCODED",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "H"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/js/weak_js_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hardcoded:hardpass"
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "21"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "HARDPASS"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA1#SC:/data/legacy_corpus/js/weak_js_corpus.js:25",
+      "name": "SHA1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "C"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084905"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/data/legacy_corpus/js/weak_js_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "sha1"
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "25"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "BROKENHASH"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA2048@2048#TR:127.0.0.1:NODATA",
+      "name": "RSA2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "2048",
+          "classicalSecurityLevel": 112
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "LEG"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "H"
+        },
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084910"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/9df92a6b23ae790a7eb85cfa0676bbbfd02c28136b1f2a30f010492cfe6db451",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 2048,
+          "algorithmRef": "crypto/algorithm/RSA2048@2048#TR:127.0.0.1:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084910"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/9df92a6b23ae790a7eb85cfa0676bbbfd02c28136b1f2a30f010492cfe6db451",
+      "name": "legacy-tls.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "legacy-tls.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "20281017",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/key/9df92a6b23ae790a7eb85cfa0676bbbfd02c28136b1f2a30f010492cfe6db451"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084910"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/TLS@TLS12",
+      "name": "TLS12",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS12",
+          "cipherSuites": [
+            {
+              "name": "UNK",
+              "algorithms": [
+                "crypto/key/9df92a6b23ae790a7eb85cfa0676bbbfd02c28136b1f2a30f010492cfe6db451"
+              ]
+            }
+          ],
+          "cryptoRefArray": [
+            "crypto/certificate/9df92a6b23ae790a7eb85cfa0676bbbfd02c28136b1f2a30f010492cfe6db451"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh2"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T084910"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    }
+  ]
+}

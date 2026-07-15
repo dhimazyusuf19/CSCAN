@@ -1,0 +1,14 @@
+[CSCAN][SC] Config        : sc_config_legacy.json
+[CSCAN][SC] Exclude dirs  : 16 direktori
+[CSCAN][SC] Exclude files : 0 file
+[CSCAN][SC] Host         : josh2
+[CSCAN][SC] Project path : /data/legacy_corpus
+[CSCAN][SC] Log output   : /var/log/cscan/sourcecode.log
+[CSCAN][SC] Scanning...
+
+[CSCAN][SC] Klasifikasi dimuat dari cscan_dictionary.json (sumber tunggal).
+
+[CSCAN][SC] Scan selesai.
+[CSCAN][SC] File di-scan  : 3
+[CSCAN][SC] Total findings: 29
+[CSCAN][SC] Log tersimpan : /var/log/cscan/sourcecode.log
