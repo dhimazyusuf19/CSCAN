@@ -1,0 +1,30 @@
+id,file,line,lang,entry_type,true_alg,true_st,true_qr,true_sev,standard_ref,notes
+LEGACY-EP-001,/data/legacy_ep/id_rsa1024.pem,,n/a,keyfile,RSA1024,DEP,QV,C,NIST SP 800-131A Rev 2 (disallowed <112-bit),Kunci privat RSA-1024
+LEGACY-EP-002,/data/legacy_ep/cert_sha1.pem,,n/a,certificate,RSA1024,DEP,QV,C,NIST SP 800-131A Rev 2 (SHA-1 + RSA-1024 disallowed),Sertifikat SHA-1 RSA-1024
+LEGACY-EP-003,/data/legacy_ep/cert_md5.pem,,n/a,certificate,RSA1024,DEP,QV,C,NIST SP 800-131A Rev 2 (MD5 + RSA-1024 disallowed),Sertifikat MD5 RSA-1024
+LEGACY-EP-004,/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf,,n/a,config_directive,DSA1024,DEP,QV,C,NIST SP 800-131A Rev 2 (DSA-1024 disallowed),Terdeteksi dari direktif HostKeyAlgorithms +ssh-dss
+LEGACY-EP-005,/data/legacy_ssh/ssh_host_rsa_key,,n/a,sshhostkey,RSA2048,LEG,QV,H,NIST SP 800-131A Rev 2 (RSA-2048 legacy),Host key RSA-2048 (skema ssh-rsa diaktifkan)
+LEGACY-EP-006,/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf,,n/a,config_directive,DHGRP1SHA1,DEP,QV,C,NIST SP 800-131A Rev 2 + SP 800-56A Rev 3 (DH grup <2048-bit),KexAlgorithms +diffie-hellman-group1-sha1
+LEGACY-EP-007,/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf,,n/a,config_directive,3DES,DEP,QS,C,NIST SP 800-131A Rev 2 (3DES deprecated),Ciphers +3des-cbc
+LEGACY-EP-008,/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf,,n/a,config_directive,HMACMD5,DEP,QS,C,NIST SP 800-131A Rev 2 (HMAC-MD5 disallowed),MACs +hmac-md5
+LEGACY-EP-009,/data/legacy_ssh/sshd_config.d/99-cscan-legacy.conf,,n/a,config_directive,RSASHA1,DEP,QV,C,NIST SP 800-131A Rev 2 (ssh-rsa SHA-1 signature disallowed),HostKeyAlgorithms +ssh-rsa
+LEGACY-TR-001,127.0.0.1:8446,,n/a,tls_service,RSA2048,LEG,QV,H,NIST SP 800-131A Rev 2 (RSA no PFS),TLS1.2 AES128-SHA tanpa forward secrecy
+LEGACY-TR-002,127.0.0.1:8446,,n/a,tls_protocol,TLS12,ACC,QV,M,NIST SP 800-52 Rev 2 (TLS 1.2 acceptable),Komponen protokol TLS1.2 dari CBOM
+LEGACY-SC-PY-001,/data/legacy_corpus/python/weak_python_corpus.py,19,python,sourcecode_call,MD5,DEP,QU,C,NIST SP 800-131A Rev 2 (MD5 broken),hashlib.md5 hashing password
+LEGACY-SC-PY-002,/data/legacy_corpus/python/weak_python_corpus.py,24,python,sourcecode_call,DES56,DEP,QU,C,NIST SP 800-131A Rev 2 (DES/56-bit),DES.new ECB cipher
+LEGACY-SC-PY-003,/data/legacy_corpus/python/weak_python_corpus.py,24,python,sourcecode_call,ECB,DEP,QU,C,NIST SP 800-38A (ECB mode),DES.MODE_ECB sama baris dengan DES
+LEGACY-SC-PY-004,/data/legacy_corpus/python/weak_python_corpus.py,30,python,sourcecode_call,RSA1024,DEP,QV,C,NIST SP 800-131A Rev 2 (RSA <2048-bit),RSA.generate(1024)
+LEGACY-SC-PY-005,/data/legacy_corpus/python/weak_python_corpus.py,34,python,sourcecode_call,HARDCODED,DEP,QU,H,CWE-798,Hardcoded API key terdeteksi oleh scanner
+LEGACY-SC-PY-006,/data/legacy_corpus/python/weak_python_corpus.py,43,python,sourcecode_call,HMACSHA256,ACC,QS,L,SP 800-131A Rev 2 (hmac.new terdeteksi ACC),Inventory hmac.new -- scanner memetakan ke HMACSHA256
+LEGACY-SC-PY-007,/data/legacy_corpus/python/weak_python_corpus.py,43,python,sourcecode_call,SHA1,DEP,QU,C,KETERBATASAN REGEX,Regex juga mencocokkan sha1 dalam konteks HMAC (false positive dokumentatif -- lihat BAB V)
+LEGACY-SC-PY-008,/data/legacy_corpus/python/weak_python_corpus.py,13,python,sourcecode_call,DES56,DEP,QU,C,NIST SP 800-131A Rev 2,Deteksi impor pustaka DES (pycrypto/Crypto.Cipher)
+LEGACY-SC-JS-001,/data/legacy_corpus/js/weak_js_corpus.js,12,javascript,sourcecode_call,MD5,DEP,QU,C,NIST SP 800-131A Rev 2 (MD5 broken),createHash md5
+LEGACY-SC-JS-002,/data/legacy_corpus/js/weak_js_corpus.js,17,javascript,sourcecode_call,DES56,DEP,QU,C,NIST SP 800-131A Rev 2 (DES/56-bit),createCipheriv des-ecb
+LEGACY-SC-JS-003,/data/legacy_corpus/js/weak_js_corpus.js,17,javascript,sourcecode_call,ECB,DEP,QU,C,NIST SP 800-38A (ECB mode),des-ecb mode
+LEGACY-SC-JS-005,/data/legacy_corpus/js/weak_js_corpus.js,21,javascript,sourcecode_call,HARDCODED,DEP,QU,H,CWE-798,Hardcoded apiKey JS
+LEGACY-SC-JS-006,/data/legacy_corpus/js/weak_js_corpus.js,25,javascript,sourcecode_call,SHA1,DEP,QU,C,KETERBATASAN REGEX,Regex sha1 dalam konteks createHmac -- sama dengan PY-007 (lihat BAB V)
+LEGACY-SC-TS-001,/data/legacy_corpus/ts/weak_ts_corpus.ts,11,typescript,sourcecode_call,MD5,DEP,QU,C,NIST SP 800-131A Rev 2 (MD5 broken),createHash md5 TypeScript
+LEGACY-SC-TS-002,/data/legacy_corpus/ts/weak_ts_corpus.ts,16,typescript,sourcecode_call,DES56,DEP,QU,C,NIST SP 800-131A Rev 2 (DES/56-bit),createCipheriv des-ecb TS
+LEGACY-SC-TS-003,/data/legacy_corpus/ts/weak_ts_corpus.ts,16,typescript,sourcecode_call,ECB,DEP,QU,C,NIST SP 800-38A (ECB mode),des-ecb mode TS
+LEGACY-SC-TS-005,/data/legacy_corpus/ts/weak_ts_corpus.ts,20,typescript,sourcecode_call,HARDCODED,DEP,QU,H,CWE-798,Hardcoded apiKey TS
+LEGACY-SC-TS-006,/data/legacy_corpus/ts/weak_ts_corpus.ts,24,typescript,sourcecode_call,SHA1,DEP,QU,C,KETERBATASAN REGEX,Regex sha1 dalam konteks createHmac TS
