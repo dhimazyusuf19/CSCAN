@@ -1,0 +1,32 @@
+======================================================================
+METRIK DETEKSI [GABUNGAN (EP+TR+SC)] (atas seluruh ground-truth positif -- III.3.5.a)
+======================================================================
+  True Positive  : 58
+  False Negative : 0  (ground-truth tidak terdeteksi)
+  False Positive : 7  (finding CSCAN tanpa padanan ground-truth)
+  Precision      : 0.892
+  Recall         : 1.000
+  F1-Score       : 0.943
+
+  False Positive pada entri NEGATIF eksplisit: 0
+
+======================================================================
+METRIK KLASIFIKASI [GABUNGAN (EP+TR+SC)] (HANYA atas true positive -- III.3.5.a)
+======================================================================
+  Akurasi ST: 1.000
+    [OK] true= ACC pred= ACC  n=54
+    [OK] true= REC pred= REC  n=3
+    [OK] true= DEP pred= DEP  n=1
+  Akurasi QR: 1.000
+    [OK] true=  QV pred=  QV  n=27
+    [OK] true=  QS pred=  QS  n=29
+    [OK] true=  QU pred=  QU  n=2
+  Akurasi SEV: 1.000
+    [OK] true=   M pred=   M  n=27
+    [OK] true=   I pred=   I  n=7
+    [OK] true=   L pred=   L  n=23
+    [OK] true=   H pred=   H  n=1
+
+CATATAN: hasil di atas hanya sahih jika MANIFEST.csv sudah diisi data
+korpus SUNGGUHAN (bukan baris TEMPLATE_REPLACE) dan kedua keputusan
+terbuka (toleransi baris, komposisi korpus) sudah difinalisasi.

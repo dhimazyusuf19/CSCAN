@@ -1,0 +1,3996 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:f6f75826-f81f-4cb0-a0d9-8157fbf7f0ba",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-15T07:35:07Z",
+    "component": {
+      "type": "application",
+      "name": "CSCAN",
+      "description": "Cryptographic asset discovery, hasil konversi log EP/TR/SC menjadi CBOM."
+    },
+    "properties": [
+      {
+        "name": "cscan:lines_processed",
+        "value": "85"
+      },
+      {
+        "name": "cscan:lines_skipped",
+        "value": "0"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA256@256#EP:/opt/cscan-assets/safe/ep/ecdsa_p256.key:NODATA",
+      "name": "ECDSA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/ecdsa_p256.key"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "KEY"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA3072@3072#EP:/opt/cscan-assets/safe/ep/rsa3072.crt:NODATA",
+      "name": "RSA3072",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "3072",
+          "classicalSecurityLevel": 128
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/rsa3072.crt"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "CRT"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/e7ef3729662bbf1e6f0b4f28bce659ce6f31e30baad77d8938abffbfde8973b9",
+      "name": "safe-rsa3072.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "safe-rsa3072.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "20270715",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA3072@3072#EP:/opt/cscan-assets/safe/ep/bundle_rsa3072.p12:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/bundle_rsa3072.p12"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PFX"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA384@384#EP:/opt/cscan-assets/safe/ep/ecdsa_p384.key:NODATA",
+      "name": "ECDSA384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "384"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/ecdsa_p384.key"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "KEY"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA3072@3072#EP:/opt/cscan-assets/safe/ep/rsa3072.key:NODATA",
+      "name": "RSA3072",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "3072",
+          "classicalSecurityLevel": 128
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/rsa3072.key"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "KEY"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ED25519@256#EP:/opt/cscan-assets/safe/ep/ed25519.crt:NODATA",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/ed25519.crt"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "CRT"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/a226dc6dc08a84cfc44233e80b69d38299dea5714f683ab9890cfadb1fd330ef",
+      "name": "safe-ed25519.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "safe-ed25519.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "20270715",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/ED25519@256#EP:/opt/cscan-assets/safe/ep/ed25519.crt:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/ed25519.crt"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "CRT"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA256@256#EP:/opt/cscan-assets/safe/ep/expired_ecdsa_p256.crt:NODATA",
+      "name": "ECDSA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/expired_ecdsa_p256.crt"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "CRT"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/cb27b8a46e8da542257c8cfebccf66e74cd27a610765eb50ad02e010c3bcfe6b",
+      "name": "expired.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "expired.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "EXPIRED",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA256@256#EP:/opt/cscan-assets/safe/ep/expired_ecdsa_p256.crt:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/expired_ecdsa_p256.crt"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "CRT"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ED25519@256#EP:/opt/cscan-assets/safe/ep/ed25519.key:NODATA",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/ed25519.key"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "KEY"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA4096@4096#EP:/opt/cscan-assets/safe/ep/rsa4096.key:NODATA",
+      "name": "RSA4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "4096",
+          "classicalSecurityLevel": 152
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073506"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/rsa4096.key"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "KEY"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA3072@3072#EP:/opt/cscan-assets/safe/ep/bundle_rsa3072.p12:NODATA",
+      "name": "RSA3072",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "3072",
+          "classicalSecurityLevel": 128
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/bundle_rsa3072.p12"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PFX"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA384@384#EP:/opt/cscan-assets/safe/ep/ecdsa_p384.crt:NODATA",
+      "name": "ECDSA384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "384"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/ecdsa_p384.crt"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "CRT"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/cf74ba08222ed24920cd1422c2ee09c7ad661bb0d9d91503a550d9f3b6e42165",
+      "name": "safe-ec384.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "safe-ec384.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "20270715",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA384@384#EP:/opt/cscan-assets/safe/ep/ecdsa_p384.crt:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/ecdsa_p384.crt"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "CRT"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA256@256#EP:/opt/cscan-assets/safe/ep/ecdsa_p256.crt:NODATA",
+      "name": "ECDSA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/ecdsa_p256.crt"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "CRT"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/744d1ad7eca60f1fb884a84358fb3ac119e45a1c96ff57d8dc2c27de97062532",
+      "name": "safe-ec256.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "safe-ec256.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "20270715",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA256@256#EP:/opt/cscan-assets/safe/ep/ecdsa_p256.crt:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-assets/safe/ep/ecdsa_p256.crt"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "CRT"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SNTRUP761X25519@sntrup761x25519-sha512@openssh.com#EP:/etc/ssh/sshd_config:NODATA",
+      "name": "SNTRUP761X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "sntrup761x25519-sha512@openssh.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "REC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/sshd_config"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519@curve25519-sha256#EP:/etc/ssh/sshd_config:NODATA",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "curve25519-sha256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/sshd_config"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ED25519@ssh-ed25519#EP:/etc/ssh/sshd_config:NODATA",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "ssh-ed25519"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/sshd_config"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSASHA512@rsa-sha2-512#EP:/etc/ssh/sshd_config:NODATA",
+      "name": "RSASHA512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "rsa-sha2-512"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/sshd_config"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/AES256GCM@aes256-gcm@openssh.com#EP:/etc/ssh/sshd_config:NODATA",
+      "name": "AES256GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "aes256-gcm@openssh.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/sshd_config"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CHACHA20@chacha20-poly1305@openssh.com#EP:/etc/ssh/sshd_config:NODATA",
+      "name": "CHACHA20",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "chacha20-poly1305@openssh.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/sshd_config"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HMACSHA512ETM@hmac-sha2-512-etm@openssh.com#EP:/etc/ssh/sshd_config:NODATA",
+      "name": "HMACSHA512ETM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "hmac-sha2-512-etm@openssh.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/sshd_config"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HMACSHA256ETM@hmac-sha2-256-etm@openssh.com#EP:/etc/ssh/sshd_config:NODATA",
+      "name": "HMACSHA256ETM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "hmac-sha2-256-etm@openssh.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/sshd_config"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "SSHCFG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA256@256#EP:/etc/ssh/ssh_host_ecdsa_key.pub:NODATA",
+      "name": "ECDSA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/ssh_host_ecdsa_key.pub"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PUB"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA3072@3072#EP:/etc/ssh/ssh_host_rsa_key.pub:NODATA",
+      "name": "RSA3072",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "3072",
+          "classicalSecurityLevel": 128
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/ssh_host_rsa_key.pub"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PUB"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ED25519@256#EP:/etc/ssh/ssh_host_ed25519_key.pub:NODATA",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/etc/ssh/ssh_host_ed25519_key.pub"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "PUB"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ED25519@256#EP:/home/josh1/.ssh/id_ed25519:NODATA",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "EP"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/home/josh1/.ssh/id_ed25519"
+        },
+        {
+          "name": "cscan:file_type",
+          "value": "KEY"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/AESGCM#SC:/opt/cscan-corpus/safe/safe_corpus.py:26",
+      "name": "AESGCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "AESGCM"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "26"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CSPRNG#SC:/opt/cscan-corpus/safe/safe_corpus.py:27",
+      "name": "CSPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "os.urandom"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "27"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CHACHA20POLY1305#SC:/opt/cscan-corpus/safe/safe_corpus.py:34",
+      "name": "CHACHA20POLY1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "ChaCha20Poly1305"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "34"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CSPRNG#SC:/opt/cscan-corpus/safe/safe_corpus.py:35",
+      "name": "CSPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "os.urandom"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "35"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA256#SC:/opt/cscan-corpus/safe/safe_corpus.py:41",
+      "name": "SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hashlib.sha256"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "41"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA384#SC:/opt/cscan-corpus/safe/safe_corpus.py:46",
+      "name": "SHA384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hashlib.sha384"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "46"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HMACSHA256#SC:/opt/cscan-corpus/safe/safe_corpus.py:51",
+      "name": "HMACSHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hmac.new"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "51"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA4096@4096#SC:/opt/cscan-corpus/safe/safe_corpus.py:56",
+      "name": "RSA4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "4096",
+          "classicalSecurityLevel": 152
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "rsa.generate_private_key"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "56"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "QVALG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/OAEP#SC:/opt/cscan-corpus/safe/safe_corpus.py:63",
+      "name": "OAEP",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "padding.OAEP"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "63"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA384@384#SC:/opt/cscan-corpus/safe/safe_corpus.py:70",
+      "name": "ECDSA384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "384"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "ec.generate_private_key"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "70"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "QVALG"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ED25519#SC:/opt/cscan-corpus/safe/safe_corpus.py:75",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "ed25519.Ed25519PrivateKey.generate"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "75"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519#SC:/opt/cscan-corpus/safe/safe_corpus.py:80",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "x25519.X25519PrivateKey.generate"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "80"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HKDF@32#SC:/opt/cscan-corpus/safe/safe_corpus.py:85",
+      "name": "HKDF",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "32"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "HKDF"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "85"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/PBKDF2@32#SC:/opt/cscan-corpus/safe/safe_corpus.py:91",
+      "name": "PBKDF2",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "32"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "PBKDF2HMAC"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "91"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SCRYPT@32#SC:/opt/cscan-corpus/safe/safe_corpus.py:97",
+      "name": "SCRYPT",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "32"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "Scrypt"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "97"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CSPRNG#SC:/opt/cscan-corpus/safe/safe_corpus.py:102",
+      "name": "CSPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "secrets.token_hex"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "102"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/MLKEM768#SC:/opt/cscan-corpus/safe/safe_corpus.py:108",
+      "name": "MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "REC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "oqs.KeyEncapsulation"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "108"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/MLDSA65#SC:/opt/cscan-corpus/safe/safe_corpus.py:115",
+      "name": "MLDSA65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "REC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.py"
+        },
+        {
+          "name": "cscan:function",
+          "value": "oqs.Signature"
+        },
+        {
+          "name": "cscan:language",
+          "value": "PY"
+        },
+        {
+          "name": "cscan:line",
+          "value": "115"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CSPRNG#SC:/opt/cscan-corpus/safe/safe_corpus.js:10",
+      "name": "CSPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "randomBytes("
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "10"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/AESGCM#SC:/opt/cscan-corpus/safe/safe_corpus.js:11",
+      "name": "AESGCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "createCipheriv(\"aes-256-gcm\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "11"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA256#SC:/opt/cscan-corpus/safe/safe_corpus.js:17",
+      "name": "SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "createHash(\"sha256\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "17"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HMACSHA256#SC:/opt/cscan-corpus/safe/safe_corpus.js:22",
+      "name": "HMACSHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "createHmac(\"sha256\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "22"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CSPRNG#SC:/opt/cscan-corpus/safe/safe_corpus.js:27",
+      "name": "CSPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "randomBytes("
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "27"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA3072@3072#SC:/opt/cscan-corpus/safe/safe_corpus.js:32",
+      "name": "RSA3072",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "3072",
+          "classicalSecurityLevel": 128
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "keygen:rsa"
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "32"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ED25519#SC:/opt/cscan-corpus/safe/safe_corpus.js:37",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.js"
+        },
+        {
+          "name": "cscan:function",
+          "value": "generateKeyPairSync(\"ed25519\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "JS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "37"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/AESGCM#SC:/opt/cscan-corpus/safe/SafeCorpus.java:19",
+      "name": "AESGCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/SafeCorpus.java"
+        },
+        {
+          "name": "cscan:function",
+          "value": "Cipher.getInstance(\"AES/GCM"
+        },
+        {
+          "name": "cscan:language",
+          "value": "JAVA"
+        },
+        {
+          "name": "cscan:line",
+          "value": "19"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/AES256@256#SC:/opt/cscan-corpus/safe/SafeCorpus.java:24",
+      "name": "AES256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "blockcipher",
+          "parameterSetIdentifier": "256",
+          "classicalSecurityLevel": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/SafeCorpus.java"
+        },
+        {
+          "name": "cscan:function",
+          "value": "keygen:aes"
+        },
+        {
+          "name": "cscan:language",
+          "value": "JAVA"
+        },
+        {
+          "name": "cscan:line",
+          "value": "24"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA256#SC:/opt/cscan-corpus/safe/SafeCorpus.java:31",
+      "name": "SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/SafeCorpus.java"
+        },
+        {
+          "name": "cscan:function",
+          "value": "MessageDigest.getInstance(\"SHA-256\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "JAVA"
+        },
+        {
+          "name": "cscan:line",
+          "value": "31"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HMACSHA256#SC:/opt/cscan-corpus/safe/SafeCorpus.java:36",
+      "name": "HMACSHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/SafeCorpus.java"
+        },
+        {
+          "name": "cscan:function",
+          "value": "Mac.getInstance(\"HmacSHA256\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "JAVA"
+        },
+        {
+          "name": "cscan:line",
+          "value": "36"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA4096@4096#SC:/opt/cscan-corpus/safe/SafeCorpus.java:41",
+      "name": "RSA4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "4096",
+          "classicalSecurityLevel": 152
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/SafeCorpus.java"
+        },
+        {
+          "name": "cscan:function",
+          "value": "keygen:rsa"
+        },
+        {
+          "name": "cscan:language",
+          "value": "JAVA"
+        },
+        {
+          "name": "cscan:line",
+          "value": "41"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ED25519#SC:/opt/cscan-corpus/safe/SafeCorpus.java:48",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/SafeCorpus.java"
+        },
+        {
+          "name": "cscan:function",
+          "value": "KeyPairGenerator.getInstance(\"Ed25519\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "JAVA"
+        },
+        {
+          "name": "cscan:line",
+          "value": "48"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CSPRNG#SC:/opt/cscan-corpus/safe/SafeCorpus.java:53",
+      "name": "CSPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/SafeCorpus.java"
+        },
+        {
+          "name": "cscan:function",
+          "value": "SecureRandom.getInstanceStrong("
+        },
+        {
+          "name": "cscan:language",
+          "value": "JAVA"
+        },
+        {
+          "name": "cscan:line",
+          "value": "53"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CSPRNG#SC:/opt/cscan-corpus/safe/safe_corpus.ts:10",
+      "name": "CSPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "randomBytes("
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "10"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/AESGCM#SC:/opt/cscan-corpus/safe/safe_corpus.ts:11",
+      "name": "AESGCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "createCipheriv(\"aes-256-gcm\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "11"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA384#SC:/opt/cscan-corpus/safe/safe_corpus.ts:17",
+      "name": "SHA384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "createHash(\"sha384\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "17"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HMACSHA512#SC:/opt/cscan-corpus/safe/safe_corpus.ts:22",
+      "name": "HMACSHA512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "L"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "createHmac(\"sha512\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "22"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA256#SC:/opt/cscan-corpus/safe/safe_corpus.ts:27",
+      "name": "ECDSA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "namedCurve: \"prime256v1\""
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "27"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "NOISSUE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/HARDCODED#SC:/opt/cscan-corpus/safe/safe_corpus.ts:34",
+      "name": "HARDCODED",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "DEP"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QU"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "H"
+        },
+        {
+          "name": "cscan:module",
+          "value": "SC"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:source_path",
+          "value": "/opt/cscan-corpus/safe/safe_corpus.ts"
+        },
+        {
+          "name": "cscan:function",
+          "value": "hardcoded:hardpass"
+        },
+        {
+          "name": "cscan:language",
+          "value": "TS"
+        },
+        {
+          "name": "cscan:line",
+          "value": "34"
+        },
+        {
+          "name": "cscan:issue",
+          "value": "HARDPASS"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA3072@3072#TR:127.0.0.1:NODATA",
+      "name": "RSA3072",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "3072",
+          "classicalSecurityLevel": 128
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/023d939f06c8c8695dbe362cd3135ab5e9244255b37f1c0087d0c6af83ab9de9",
+      "name": "RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 3072,
+          "algorithmRef": "crypto/algorithm/RSA3072@3072#TR:127.0.0.1:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/023d939f06c8c8695dbe362cd3135ab5e9244255b37f1c0087d0c6af83ab9de9",
+      "name": "safe-rsa3072.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "safe-rsa3072.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "20270714",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/key/023d939f06c8c8695dbe362cd3135ab5e9244255b37f1c0087d0c6af83ab9de9"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/TLS@TLS13",
+      "name": "TLS13",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS13",
+          "cipherSuites": [
+            {
+              "name": "AES256GCM",
+              "algorithms": [
+                "crypto/key/fda5fe0eaf61bb6f7b0d30d97f0dccf91e582c8cba502838be59e89016ab6b6a"
+              ]
+            }
+          ],
+          "cryptoRefArray": [
+            "crypto/certificate/fda5fe0eaf61bb6f7b0d30d97f0dccf91e582c8cba502838be59e89016ab6b6a"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QS"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "I"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA256@256#TR:127.0.0.1:NODATA",
+      "name": "ECDSA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/b9207c0b4bfcf4db6b4e1d2fd1f3f3b1ae77ec3d847dd6537470d4b6ac6c4f5c",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/ECDSA256@256#TR:127.0.0.1:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/b9207c0b4bfcf4db6b4e1d2fd1f3f3b1ae77ec3d847dd6537470d4b6ac6c4f5c",
+      "name": "safe-ecdsa-p256.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "safe-ecdsa-p256.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "20270714",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/key/b9207c0b4bfcf4db6b4e1d2fd1f3f3b1ae77ec3d847dd6537470d4b6ac6c4f5c"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ED25519@256#TR:127.0.0.1:NODATA",
+      "name": "ED25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        },
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/fda5fe0eaf61bb6f7b0d30d97f0dccf91e582c8cba502838be59e89016ab6b6a",
+      "name": "ED-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 256,
+          "algorithmRef": "crypto/algorithm/ED25519@256#TR:127.0.0.1:NODATA"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/fda5fe0eaf61bb6f7b0d30d97f0dccf91e582c8cba502838be59e89016ab6b6a",
+      "name": "safe-ed25519.cscan.local",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "safe-ed25519.cscan.local",
+          "issuerName": "SELFSIGNED",
+          "notValidAfter": "20270714",
+          "certificateFormat": "X.509",
+          "subjectPublicKeyRef": "crypto/key/fda5fe0eaf61bb6f7b0d30d97f0dccf91e582c8cba502838be59e89016ab6b6a"
+        }
+      },
+      "properties": [
+        {
+          "name": "cscan:module",
+          "value": "TR"
+        },
+        {
+          "name": "cscan:host_id",
+          "value": "josh1"
+        },
+        {
+          "name": "cscan:timestamp",
+          "value": "20260715T073507"
+        },
+        {
+          "name": "cscan:domain",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:ip",
+          "value": "127.0.0.1"
+        },
+        {
+          "name": "cscan:st",
+          "value": "ACC"
+        },
+        {
+          "name": "cscan:qr",
+          "value": "QV"
+        },
+        {
+          "name": "cscan:sev",
+          "value": "M"
+        }
+      ]
+    }
+  ]
+}
